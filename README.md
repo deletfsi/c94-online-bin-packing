@@ -18,6 +18,8 @@ Items arrive one at a time and cannot move between bins. Each bin has capacity o
 
 This gives $C_{94}\le R=1.57039960234957949999568566703\ldots$ for the [asymptotic competitive ratio in problem 94a](https://teorth.github.io/optimizationproblems/constants/94a.html). The headline rounds **up** at 12 decimal places. The result is a self-published upper bound. It does not establish the exact optimum.
 
+**Published on GitHub on 2026-12-12 15:48:25 UTC** · [Publication record](PUBLICATION.json) · [Source commit 51435fbe0124](https://github.com/deletfsi/c94-online-bin-packing/commit/51435fbe01249d42ea76484f963ae312faba1e76)
+
 ## What changed
 
 We use [Kirschenman's v4 state machine](https://github.com/willk30/optimization-certificates/tree/5ce59e34645335e3b0a3c98030d94f0182ae010a/online-bin-packing-v4) with [Song's December 8 table](https://github.com/factory-yang-song/c94-online-bin-packing-certificates/tree/76b14218382542d081d7cf2c809994635f485afe/2026-12-08-1.570399837926). In each of large classes **309** and **312**, transfer exactly **1/300000** of the container quota from type 1 to type 2. Four rational entries change. Every cutoff, reserve, dual price and tiny-item factor stays fixed.
