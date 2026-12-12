@@ -5,7 +5,7 @@
 <meta name="description" content="A deterministic online bin packing upper bound with a Lean 4 proof. Compare every rational row of two 3,000-row certificates.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23093834'/%3E%3Cpath d='M8 8h13v32H8zM25 8h15v16H25zM25 28h15v12H25z' fill='%23c6ef96'/%3E%3C/svg%3E">
-<title>Online bin packing · C₉₄ ≤ 1.57039494</title>
+<title>Online bin packing · C₉₄ ≤ 1.5703898</title>
 <style>
 :root{--fg:#132f2d;--paper:#f7f8f4;--sub:#526561;--line:#d5ded9;--pine:#0c3834;--hi:#c1f094;--key:#08644f;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif;color:var(--fg);font-variant-numeric:tabular-nums}
@@ -40,19 +40,19 @@ pre{margin:0;padding:21px 23px;border-radius:13px;font:14px/1.8 var(--mono);over
 <main>
 <div class="hero">
 <svg viewBox="0 0 320 315" class="mark" aria-hidden="true" fill="none" stroke="#b9ebad" stroke-width="1.3"><defs><g id="bin"><rect x="2" y="2" width="72" height="148" rx="5"/><rect x="6" y="65" width="64" height="81" rx="3" fill="#6aaa7e"/><rect x="6" y="39" width="64" height="22" rx="3"/><path d="M6 15h64v20H6z"/></g></defs><g transform="rotate(20 200 120)"><use href="#bin" x="25" y="-105"/><use href="#bin" x="105" y="-45"/><use href="#bin" x="185" y="-95"/><use href="#bin" x="265" y="-10"/><use href="#bin" x="185" y="65"/><use href="#bin" x="265" y="150"/></g></svg>
-<div class="label">v2 &nbsp; / &nbsp; Lean 4 + Mathlib</div>
+<div class="label">v3 &nbsp; / &nbsp; Lean 4 + Mathlib</div>
 <h1><span lang="en">Online bin packing</span><span lang="zh">一维在线装箱</span></h1>
-<div class="value">C₉₄ ≤ 1.57039494</div>
+<div class="value">C₉₄ ≤ 1.5703898</div>
 <p lang="en">For every finite stream of real item sizes in (0, 1], the algorithm uses at most <strong>R · OPT + 8,779</strong> unit bins. Placement is deterministic and irrevocable. Lean proves the displayed coefficient R.</p>
-<p lang="zh">对任意有限的实数尺寸序列，每件物品到达时立即决定去向，此后不可移动。该确定性算法最多使用 <strong>R · OPT + 8,779</strong> 个单位箱。Lean 证明的系数 R 为 1.57039494。</p>
-<nav><a class="cta" href="https://github.com/deletfsi/c94-online-bin-packing/blob/v2/v2/formal/Solution.lean"><span lang="en">Read the Lean proof</span><span lang="zh">查看 Lean 定理</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a><a href="#rows"><span lang="en">Compare versions</span><span lang="zh">逐行看证书</span> ↓</a><a href="https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v2"><span lang="en">Release v2</span><span lang="zh">v2 发布记录</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></nav>
+<p lang="zh">对任意有限的实数尺寸序列，每件物品到达时立即决定去向，此后不可移动。该确定性算法最多使用 <strong>R · OPT + 8,779</strong> 个单位箱。Lean 证明的系数 R 为 1.5703898。</p>
+<nav><a class="cta" href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/formal/Solution.lean"><span lang="en">Read the Lean proof</span><span lang="zh">查看 Lean 定理</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a><a href="#rows"><span lang="en">Compare versions</span><span lang="zh">逐行看证书</span> ↓</a><a href="https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v3"><span lang="en">Release v3</span><span lang="zh">v3 发布记录</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></nav>
 </div>
 <section class="intro">
 <div><div class="label">01 &nbsp; / &nbsp; <span lang="en">Comparison</span><span lang="zh">纪录比较</span></div>
-<h2 lang="en">A new option in class 511</h2><h2 lang="zh">第 511 类多了一种装法</h2>
-<p lang="en">Items just above one fifth can now use two-item containers as well as singles and groups of four. A joint search adjusted 390 sets of quotas and refined the pricing near one third. The new asymptotic coefficient is smaller by about 0.00000466235. The additive term rises by one bin.</p>
-<p lang="zh">尺寸刚超过 1/5 的物品，原来只能按单件或四件分组，现在也可以两件一组。联合搜索调整了 390 组配额，并细分了 1/3 附近的证明区间。渐近系数比 v1 降低约 0.00000466235，附加项增加 1 箱。</p>
-<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v2/v2/METHOD.md">Method</a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v2/v2/PROOF.zh-CN.md">中文证明</a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v2/v2/NOTICE.md"><span lang="en">Sources</span><span lang="zh">来源与修改</span></a></p></div>
+<h2 lang="en">A finer split above one third</h2><h2 lang="zh">把三分之一右侧的区间分细</h2>
+<p lang="en">The first interval above one third has one eighth of its previous width. This reduces the spare capacity used to bound a difficult packing pattern. We also changed 396 sets of container proportions. The new bound improves on v2 by 0.00000514 with the same additive constant.</p>
+<p lang="zh">把三分之一右侧的首个区间缩到原来的八分之一，可以收紧一类装箱组合的剩余容量上界。再联合调整 396 组容器配额，渐近上界比 v2 降低 0.00000514，附加常数仍为 8,779。</p>
+<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/METHOD.md">Method</a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/PROOF.zh-CN.md">中文证明</a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/NOTICE.md"><span lang="en">Sources</span><span lang="zh">来源与修改</span></a></p></div>
 <div><table><thead><tr><th><span lang="en">Certificate</span><span lang="zh">证书</span></th><th><span lang="en">Upper bound¹</span><span lang="zh">上界¹</span></th><th><span lang="en">Additive</span><span lang="zh">附加常数</span></th></tr></thead>
 <tbody>
 <tr><td><a href="https://github.com/willk30/c94-upper-bound-lean4/tree/9ccd0394952091f138edb11ebf2bed83c7e87043">Kirschenman</a></td><td>1.570479158429</td><td>7,015</td></tr>
@@ -60,46 +60,47 @@ pre{margin:0;padding:21px 23px;border-radius:13px;font:14px/1.8 var(--mono);over
 <tr><td><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/results/song.txt">Song</a></td><td>1.570399837926</td><td>8,778</td></tr>
 <tr><td><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/results/maximum.txt">v1</a></td><td>1.570399602350</td><td>8,778</td></tr>
 <tr><td><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v2/v2/formal/Solution.lean">v2</a></td><td>1.57039494</td><td>8,779</td></tr>
+<tr><td><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/formal/Solution.lean">v3</a></td><td>1.5703898</td><td>8,779</td></tr>
 </tbody></table>
-<p class="detail" lang="en">¹ Earlier bounds round up to 12 places. The tracker marks Song as unverified (Dec 13, 2026). Feng has a smaller additive term. A lower asymptotic coefficient alone does not imply fewer bins on each input.</p>
-<p class="detail" lang="zh">¹ 以往上界向上取整到小数点后 12 位。2026 年 12 月 13 日，纪录页将 Song 标为待核验。Feng 的附加常数更小。渐近系数的改进无法保证在每个有限输入上都用更少的箱子。</p></div></section>
+<p class="detail" lang="en">¹ The first four entries round up to 12 places. The tracker marks Song as unverified (Dec 13, 2026). Feng has a smaller additive term. A lower asymptotic coefficient alone does not imply fewer bins on each input.</p>
+<p class="detail" lang="zh">¹ 前四项向上取整到小数点后 12 位。2026 年 12 月 13 日，纪录页将 Song 标为待核验。Feng 的附加常数更小。渐近系数的改进无法保证在每个有限输入上都用更少的箱子。</p></div></section>
 <section class="panel" id="rows">
 <div class="label">02 &nbsp; / &nbsp; <span lang="en">Exact arithmetic</span><span lang="zh">精确分数</span></div>
 <h2 lang="en">Where did the peak move?</h2><h2 lang="zh">峰值移到了哪里？</h2>
-<p lang="en">Each version has 3,000 proof intervals. Aligning their endpoints gives 3,001 segments. The row maximum decreases on 2,482 and increases on 519. The largest exact proxy value in v2 is 1.570394935057537852… in rows 1639 and 1640.</p>
-<p lang="zh">两版各有 3,000 个证明区间，端点对齐后共 3,001 段。所在行的上界有 2,482 段降低、519 段升高。v2 的第 1639、1640 行共同达到精确定价峰值 1.570394935057537852…。</p>
+<p lang="en">Both tables have 3,000 rows. Aligning the boundaries gives 3,014 segments. The reported row bound decreases in 2,169 and increases in 845. Only v3 row 2999 reaches the exact proxy maximum of 1.570389786228361517…</p>
+<p lang="zh">两版各有 3,000 行，端点对齐后共 3,014 段。所列上界有 2,169 段下降、845 段上升。仅 v3 第 2999 行达到精确定价峰值 1.570389786228361517…。</p>
 <div class="control">
-<label for="num"><span lang="en">Segment</span><span lang="zh">分段号</span></label><input type="number" id="num" min="0" max="3000" step="1" value="1639">
-<button data-row="1639"><span lang="en">New peak</span><span lang="zh">新峰值</span></button><button data-row="1568"><span lang="en">Old peak</span><span lang="zh">原峰值</span></button><button data-row="3000"><span lang="en">Last</span><span lang="zh">末段</span></button>
-<select id="changed" aria-label="Explore examples"><option value="">More examples</option><option value="1640">#1640</option><option value="1855">#1855</option><option value="1856">#1856</option><option value="2200">#2200</option><option value="2201">#2201</option></select></div>
-<input id="scrub" type="range" min="0" max="3000" step="1" value="1639" aria-label="Select segment 0 to 3000">
-<div aria-live="polite"><div class="flex"><div id="rowtitle">#1639 · (23/71, 311/960)</div><div class="tag" id="status"></div></div>
-<div class="grid"><article><div class="label" id="label-old">v1</div><div class="n" id="old"></div><div id="a" class="rat"></div></article>
-<article><div class="label" id="label-now">v2</div><div class="n" id="now"></div><div id="b" class="rat"></div></article></div></div>
-<p class="notes"><span lang="en">The upper bound shown for each segment is that of its original row. Decimal expansions truncate at 18 places. Indices start at zero.</span><span lang="zh">每段显示原表对应行的上界。分数精确，小数截取到小数点后 18 位，编号从零开始。</span></p>
-<noscript>Use the linked text traces to compare rows without JavaScript.</noscript>
+<label for="num"><span lang="en">Segment</span><span lang="zh">分段号</span></label><input type="number" id="num" min="0" max="3013" step="1" value="3013">
+<button data-row="3013"><span lang="en">New peak</span><span lang="zh">新峰值</span></button><button data-row="1639"><span lang="en">Old peak</span><span lang="zh">原峰值</span></button><button data-row="1855"><span lang="en">Split</span><span lang="zh">细分处</span></button>
+<select id="changed" aria-label="Explore examples"><option value="">More examples</option><option value="1640">#1640</option><option value="1855">#1855</option><option value="1856">#1856</option><option value="1098">#1098</option><option value="2123">#2123</option></select></div>
+<input id="scrub" type="range" min="0" max="3013" step="1" value="3013" aria-label="Select segment 0 to 3013">
+<div aria-live="polite"><div class="flex"><div id="rowtitle">#3013 · (629/1260, 1/2)</div><div class="tag" id="status"></div></div>
+<div class="grid"><article><div class="label" id="label-old">v2</div><div class="n" id="old"></div><div id="a" class="rat"></div></article>
+<article><div class="label" id="label-now">v3</div><div class="n" id="now"></div><div id="b" class="rat"></div></article></div></div>
+<p class="notes"><span lang="en">Entries show bounds for the original rows. For v3 rows 1500–1799 the checker uses a verified pattern as a starting value. Those entries can exceed individual maxima. Decimals truncate at 18 places. Indices start at zero.</span><span lang="zh">每段显示所属原行的上界。v3 的第 1500 至 1799 行使用已核验的初始值，所列上界可能高于该行的实际最大值。小数截取到小数点后 18 位，编号从零开始。</span></p>
+<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/results/upper.trace">v3 · 3,000  <span lang="en">row bounds</span><span lang="zh">行上界</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v2/v2/results/maximum.trace">v2 · 3,000 <span lang="en">row maxima</span><span lang="zh">行最大值</span></a></p>
 </section>
 <section class="intro">
 <div><div class="label">03 &nbsp; / &nbsp; <span lang="en">Reproduction</span><span lang="zh">复现</span></div>
 <h2 lang="en">Check the proof</h2><h2 lang="zh">复核证明</h2>
 <p lang="en">The C/GMP and Python checkers agree on every row. Lean 4.36.0 builds the proof separately with Mathlib v4.36.0. Its final theorems use only the standard axioms.</p>
 <p lang="zh">C/GMP 和 Python 逐行精确复算一致。Lean 4.36.0 与 Mathlib v4.36.0 单独构建证明，最终定理只依赖标准公理。</p>
-<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v2/v2/README.md"><span lang="en">Setup</span><span lang="zh">环境准备</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v2/v2/results/axioms.txt"><span lang="en">Axiom audit</span><span lang="zh">公理清单</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v2/v2/SHA256SUMS">SHA-256</a></p></div>
-<div><pre>git clone --branch v2 \
+<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/README.md"><span lang="en">Setup</span><span lang="zh">环境准备</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/results/axioms.txt"><span lang="en">Axiom audit</span><span lang="zh">公理清单</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/SHA256SUMS">SHA-256</a></p></div>
+<div><pre>git clone --branch v3 \
   https://github.com/deletfsi/c94-online-bin-packing.git
-cd c94-online-bin-packing/v2
+cd c94-online-bin-packing/v3
 sha256sum -c SHA256SUMS
-bash replay.sh --both
+bash replay.sh
 bash regenerate.sh
 bash lean-check.sh --fetch</pre>
-<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v2/v2/results/verification.json"><span lang="en">Checks completed</span><span lang="zh">验证完成</span></a> &nbsp; 2026-12-12 17:17:07 UTC</p><p class="detail" id="published"><a href="https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v2"><span lang="en">GitHub release v2</span><span lang="zh">GitHub 版本 v2</span></a> &nbsp; 2026-12-12 17:18:31 UTC<br><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/main/PUBLICATION-v2.json"><span lang="en">Publication record</span><span lang="zh">发布凭据</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/commit/153b58ba8e287ae2ed9d43df8b498a7729756869"><code>153b58ba8e28</code></a></p></div></section>
+<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/results/verification.json"><span lang="en">Checks completed</span><span lang="zh">验证完成</span></a> &nbsp; 2026-12-12 17:42:09 UTC</p><p class="detail" id="published"><a href="https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v3"><span lang="en">GitHub release v3</span><span lang="zh">GitHub 版本 v3</span></a></p></div></section>
 </main>
-<footer><p lang="en">AI-assisted research, independently published on GitHub. The proof gives an upper bound. The exact optimum remains open. No endorsement by the problem maintainers is implied.</p><p lang="zh">使用 AI 辅助研究，在个人 GitHub 上公开。本结果给出一个上界，最优值仍未知。本页不代表题目维护方的认定。</p><a href="https://github.com/deletfsi/c94-online-bin-packing/tree/v2/v2">GitHub · v2 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></footer>
-<script src="rows.js?v=2"></script>
+<footer><p lang="en">AI-assisted research, independently published on GitHub. The proof gives an upper bound. The exact optimum remains open. No endorsement by the problem maintainers is implied.</p><p lang="zh">使用 AI 辅助研究，在个人 GitHub 上公开。本结果给出一个上界，最优值仍未知。本页不代表题目维护方的认定。</p><a href="https://github.com/deletfsi/c94-online-bin-packing/tree/v3/v3">GitHub · v3 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></footer>
+<script src="rows.js?v=3"></script>
 <script>
 'use strict'
 const $=id=>document.getElementById(id)
-let zh=false, current=1639
+let zh=false, current=3013
 function parts(q){return q.split('/').map(BigInt)}
 function showFraction(q,n,box){
  const [x,y]=parts(q), d=(x*10n**18n/y).toString().padStart(19,'0')
@@ -110,12 +111,12 @@ function showFraction(q,n,box){
  $(box).replaceChildren(top,bottom)
 }
 function show(id){
- current=Math.max(0,Math.min(3000,Math.trunc(Number(id))||0))
+ current=Math.max(0,Math.min(3013,Math.trunc(Number(id))||0))
  const [x,y,a,b,i,j,lower]=ROWS[current]
- $('label-old').textContent='v1 · #'+i
- $('label-now').textContent='v2 · #'+j
+ $('label-old').textContent='v2 · #'+i
+ $('label-now').textContent='v3 · #'+j
  $('num').value=$('scrub').value=current
- $('changed').value=[1640,1855,1856,2200,2201].includes(current)?String(current):''
+ $('changed').value=[1640,1855,1856,1098,2123].includes(current)?String(current):''
  $('rowtitle').textContent='#'+current+'  ·  ('+x+', '+y+')'
  showFraction(a,'old','a')
  showFraction(b||a,'now','b')

@@ -1,0 +1,700 @@
+{
+  "version": "v3",
+  "model": "Deterministic, one-dimensional, unit bins, irrevocable, real sizes in (0,1]",
+  "coefficient": "15703898/10000000",
+  "coefficient_decimal": "1.5703898",
+  "additive_constant": 8779,
+  "previous_coefficient": "78519747/50000000",
+  "exact_decrease": "257/50000000",
+  "external_proxy_maximum": "2385029487834306471490173310725991212771756874559416621920761689/1518749999999988803749999999997335687500000000249375000000000000",
+  "seed": "381604718053489070447228994847565920128640799823769026352203026636057780372118629/242999999999998232899999999999394569999999999997271000000000003990000000000000000",
+  "seeded_upper_bound_rows_inclusive": [
+    1500,
+    1799
+  ],
+  "maximizing_rows_zero_based": [
+    2999
+  ],
+  "lean_target": "Constant94a.c94_le_exact",
+  "finite_target": "Constant94a.exists_alg_additive_exact",
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "audited_declarations": 25,
+  "started_utc": "2026-12-12T17:30:08Z",
+  "lean_audit_utc": "2026-12-12T17:41:32Z",
+  "ended_utc": "2026-12-12T17:42:09Z",
+  "notes": [
+    "UTC comes from the verification environment. GitHub separately records publication time.",
+    "Commands use repository-relative directories and normalized temporary paths. The initial build used a fresh project build directory and prebuilt Mathlib dependencies. The final sequential script rechecks the build with cached dependencies and modules.",
+    "checks.log combines successful outputs with temporary paths removed. Each log_sha256 covers the output between the heading and the separating newline. The generator first emits monolithic sources. The regen check includes subdivision and byte comparison.",
+    "Lean proves the displayed rational coefficient. External exact checkers also establish a smaller global proxy maximum. The optional restricted pricing lemma is separate from the main proof. The search is a heuristic. No claim of independent verification or optimality is made."
+  ],
+  "checks": [
+    {
+      "command": "python3 scripts/gen_g2_cert.py",
+      "started_utc": "2026-12-12T17:30:08Z",
+      "ended_utc": "2026-12-12T17:30:14Z",
+      "exit_code": 0,
+      "seconds": 6.84,
+      "name": "gen",
+      "workdir": "v3/formal",
+      "log_sha256": "cf3e32d1424d8215ece282e02fe672024e72ddcfc1f68122237ea6bffbe2034e"
+    },
+    {
+      "command": "python3 scripts/verify_data.py",
+      "started_utc": "2026-12-12T17:30:14Z",
+      "ended_utc": "2026-12-12T17:30:15Z",
+      "exit_code": 0,
+      "seconds": 0.13,
+      "name": "data",
+      "workdir": "v3/formal",
+      "log_sha256": "3d91562d06456db637312531ed440fad840cb4dd41cb45f7109ff4257bd64251"
+    },
+    {
+      "command": "lake build C94.PricingExec",
+      "started_utc": "2026-12-12T17:30:15Z",
+      "ended_utc": "2026-12-12T17:30:51Z",
+      "exit_code": 0,
+      "seconds": 36.3,
+      "name": "init",
+      "workdir": "v3/formal",
+      "log_sha256": "a94debd0df87111891e3ab96fdc2d5788cfedce4cfce295bd9efc3facaff27bc"
+    },
+    {
+      "command": "lake build C94.CertMaster",
+      "started_utc": "2026-12-12T17:30:51Z",
+      "ended_utc": "2026-12-12T17:32:21Z",
+      "exit_code": 0,
+      "seconds": 89.71,
+      "name": "master",
+      "workdir": "v3/formal",
+      "log_sha256": "246aa1e3528cea09ceef28fdc119b51b699bf0190d50911a5c6525eeeaef0ccf"
+    },
+    {
+      "command": "lake build C94.CertG2Data1",
+      "started_utc": "2026-12-12T17:30:53Z",
+      "ended_utc": "2026-12-12T17:31:06Z",
+      "exit_code": 0,
+      "seconds": 13.5,
+      "name": "CertG2Data1",
+      "workdir": "v3/formal",
+      "log_sha256": "d6e9f2354ebc72a4c1355ee95bd4d9f0bd82024ca9cab1db8fe352c41a494af4"
+    },
+    {
+      "command": "lake build C94.CertG2Data2",
+      "started_utc": "2026-12-12T17:30:53Z",
+      "ended_utc": "2026-12-12T17:31:08Z",
+      "exit_code": 0,
+      "seconds": 15.91,
+      "name": "CertG2Data2",
+      "workdir": "v3/formal",
+      "log_sha256": "97e4cc8a8315b13d68322f8a0a09339b9bb95cd122fbed3816da3e5305d82b1a"
+    },
+    {
+      "command": "lake build C94.CertG2Data4",
+      "started_utc": "2026-12-12T17:30:53Z",
+      "ended_utc": "2026-12-12T17:31:15Z",
+      "exit_code": 0,
+      "seconds": 22.04,
+      "name": "CertG2Data4",
+      "workdir": "v3/formal",
+      "log_sha256": "873d66aa68caf9799acd93a8602355261a11311cf0835f8a3873e0e5cf262888"
+    },
+    {
+      "command": "lake build C94.CertG2Data3",
+      "started_utc": "2026-12-12T17:31:06Z",
+      "ended_utc": "2026-12-12T17:31:20Z",
+      "exit_code": 0,
+      "seconds": 13.88,
+      "name": "CertG2Data3",
+      "workdir": "v3/formal",
+      "log_sha256": "3c785d143930f5df2dfc2d03c3d8b307d6133a70a194a3ae0b175c82972a50db"
+    },
+    {
+      "command": "lake build C94.CertG2Data0",
+      "started_utc": "2026-12-12T17:31:20Z",
+      "ended_utc": "2026-12-12T17:31:59Z",
+      "exit_code": 0,
+      "seconds": 39.03,
+      "name": "CertG2Data0",
+      "workdir": "v3/formal",
+      "log_sha256": "d4b2d0647df0c04b8953c031898f0993da1761ea476077b681e436117b8f6ee9"
+    },
+    {
+      "command": "lake build C94.CertG2Last1",
+      "started_utc": "2026-12-12T17:31:20Z",
+      "ended_utc": "2026-12-12T17:31:53Z",
+      "exit_code": 0,
+      "seconds": 33.23,
+      "name": "CertG2Last1",
+      "workdir": "v3/formal",
+      "log_sha256": "d3e20aec3c74a051b05b045a2bffa059d35527561ca5e035731a421c436ea0d8"
+    },
+    {
+      "command": "lake build C94.CertG2Last2",
+      "started_utc": "2026-12-12T17:31:20Z",
+      "ended_utc": "2026-12-12T17:31:25Z",
+      "exit_code": 0,
+      "seconds": 5.39,
+      "name": "CertG2Last2",
+      "workdir": "v3/formal",
+      "log_sha256": "c9d167bfe0fd2610fb5c6544c1d283d81af96f530a410d21bfefbdfc35ce8ec4"
+    },
+    {
+      "command": "lake build C94.CertG2Last3",
+      "started_utc": "2026-12-12T17:31:25Z",
+      "ended_utc": "2026-12-12T17:31:31Z",
+      "exit_code": 0,
+      "seconds": 5.55,
+      "name": "CertG2Last3",
+      "workdir": "v3/formal",
+      "log_sha256": "fad300cd32736549813f0783f6672f89402a6fcaf7612565ba1507672407b564"
+    },
+    {
+      "command": "lake build C94.CertG2Last5",
+      "started_utc": "2026-12-12T17:31:31Z",
+      "ended_utc": "2026-12-12T17:31:33Z",
+      "exit_code": 0,
+      "seconds": 1.87,
+      "name": "CertG2Last5",
+      "workdir": "v3/formal",
+      "log_sha256": "b0705cb87f474d3b27d7dab1139a8d3d5c3b13fd833eff297f1e3478d79c3999"
+    },
+    {
+      "command": "lake build C94.CertG2Last4",
+      "started_utc": "2026-12-12T17:31:33Z",
+      "ended_utc": "2026-12-12T17:31:36Z",
+      "exit_code": 0,
+      "seconds": 3.49,
+      "name": "CertG2Last4",
+      "workdir": "v3/formal",
+      "log_sha256": "1ef345770190ab6e838c0cf8a23fa115437574d12784458d4cac95d91c0092f4"
+    },
+    {
+      "command": "lake build C94.CertG2Last0",
+      "started_utc": "2026-12-12T17:31:37Z",
+      "ended_utc": "2026-12-12T17:31:39Z",
+      "exit_code": 0,
+      "seconds": 2.19,
+      "name": "CertG2Last0",
+      "workdir": "v3/formal",
+      "log_sha256": "9b6ea9c45ed856cb0b42cda8199274d3a319b8d731a589736d6ff18ff7f3759f"
+    },
+    {
+      "command": "lake build C94.CertG2Part4_0",
+      "started_utc": "2026-12-12T17:31:39Z",
+      "ended_utc": "2026-12-12T17:32:48Z",
+      "exit_code": 0,
+      "seconds": 69.42,
+      "name": "CertG2Part4_0",
+      "workdir": "v3/formal",
+      "log_sha256": "befdef90332f0a7365e3d8132eae42dcecb79d5c95426bbbb5f295a6876431e1"
+    },
+    {
+      "command": "lake build C94.CertG2Part3_0",
+      "started_utc": "2026-12-12T17:31:53Z",
+      "ended_utc": "2026-12-12T17:32:26Z",
+      "exit_code": 0,
+      "seconds": 32.44,
+      "name": "CertG2Part3_0",
+      "workdir": "v3/formal",
+      "log_sha256": "3fbb877a9aa12f3319fdc72cd1fe95c3224c15908098d5129a1848ce6d163959"
+    },
+    {
+      "command": "lake build C94.CertG2Part0_0",
+      "started_utc": "2026-12-12T17:31:59Z",
+      "ended_utc": "2026-12-12T17:33:05Z",
+      "exit_code": 0,
+      "seconds": 66.41,
+      "name": "CertG2Part0_0",
+      "workdir": "v3/formal",
+      "log_sha256": "253adb2c3d6738c272e164e269f4962eef905f115900d398f395654ba637eb36"
+    },
+    {
+      "command": "lake build C94.PricingCert",
+      "started_utc": "2026-12-12T17:32:21Z",
+      "ended_utc": "2026-12-12T17:33:45Z",
+      "exit_code": 0,
+      "seconds": 84.32,
+      "name": "pricing",
+      "workdir": "v3/formal",
+      "log_sha256": "c8db31dbc8d3c424fc552582819fd4215b8e601f1dec7f13ac3f3f4547ef1e7c"
+    },
+    {
+      "command": "lake build C94.CertG2Part1_0",
+      "started_utc": "2026-12-12T17:32:26Z",
+      "ended_utc": "2026-12-12T17:33:26Z",
+      "exit_code": 0,
+      "seconds": 60.29,
+      "name": "CertG2Part1_0",
+      "workdir": "v3/formal",
+      "log_sha256": "24fc0a95deba7f9b979d155b1b9478332c737202b797de6f6460a81880eec0e9"
+    },
+    {
+      "command": "lake build C94.CertG2Part2_0",
+      "started_utc": "2026-12-12T17:32:48Z",
+      "ended_utc": "2026-12-12T17:33:44Z",
+      "exit_code": 0,
+      "seconds": 55.47,
+      "name": "CertG2Part2_0",
+      "workdir": "v3/formal",
+      "log_sha256": "635c3a60203acf89b1799b02bced1bb4e66b17cd95e646988c8de388ece81e6e"
+    },
+    {
+      "command": "lake build C94.CertG2Part4_1",
+      "started_utc": "2026-12-12T17:33:06Z",
+      "ended_utc": "2026-12-12T17:33:58Z",
+      "exit_code": 0,
+      "seconds": 52.43,
+      "name": "CertG2Part4_1",
+      "workdir": "v3/formal",
+      "log_sha256": "1610dbf24efdba692e4b1b9868ad4fbeacd8d4d914376935d46a3642b4920058"
+    },
+    {
+      "command": "cc -O3 -std=c11 -Wall -Wextra verify/v4.c -lgmp -o ./v4a",
+      "started_utc": "2026-12-12T17:33:24Z",
+      "ended_utc": "2026-12-12T17:33:24Z",
+      "exit_code": 0,
+      "seconds": 0.7,
+      "name": "compile2",
+      "workdir": "v3",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": "V4_REQUIRED=1 CLAIM_C=8779 C94_WITNESS=$(cat experiments/witness.txt) C94_SEED=$(cat experiments/seed.txt) VERIFY_TRACE=py2.trace python3 verify/exact.py certificate/bounds certificate/proportions certificate/duals 15703898/10000000 --bands certificate/bands",
+      "started_utc": "2026-12-12T17:33:24Z",
+      "ended_utc": "2026-12-12T17:36:48Z",
+      "exit_code": 0,
+      "seconds": 204.06,
+      "name": "fractions2",
+      "workdir": "v3",
+      "log_sha256": "023b178aaf7532a7f59b963282c9dc700a50da13edd7b957a00fdb7f7bd07722"
+    },
+    {
+      "command": "V4_REQUIRED=1 CLAIM_C=8779 C94_WITNESS=$(cat experiments/witness.txt) C94_SEED=$(cat experiments/seed.txt) VERIFY_TRACE=ct2.trace ./v4a certificate/bounds certificate/proportions certificate/duals 15703898/10000000 certificate/bands",
+      "started_utc": "2026-12-12T17:33:24Z",
+      "ended_utc": "2026-12-12T17:34:05Z",
+      "exit_code": 0,
+      "seconds": 40.47,
+      "name": "gmp2",
+      "workdir": "v3",
+      "log_sha256": "023b178aaf7532a7f59b963282c9dc700a50da13edd7b957a00fdb7f7bd07722"
+    },
+    {
+      "command": "lake build C94.CertG2Part3_1",
+      "started_utc": "2026-12-12T17:33:26Z",
+      "ended_utc": "2026-12-12T17:33:49Z",
+      "exit_code": 0,
+      "seconds": 22.44,
+      "name": "CertG2Part3_1",
+      "workdir": "v3/formal",
+      "log_sha256": "1591238a42e4b3b3e90bb88b683f734ad892649ec70fb46b95d36a1471bbe708"
+    },
+    {
+      "command": "lake build C94.CertG2Part0_1",
+      "started_utc": "2026-12-12T17:33:44Z",
+      "ended_utc": "2026-12-12T17:34:58Z",
+      "exit_code": 0,
+      "seconds": 74.55,
+      "name": "CertG2Part0_1",
+      "workdir": "v3/formal",
+      "log_sha256": "4a4cab2fe8930d5edaf9374f33124b447bb40eda6709c5e2dfe1558c7b657db3"
+    },
+    {
+      "command": "lake build C94.CertG2Part1_1",
+      "started_utc": "2026-12-12T17:33:49Z",
+      "ended_utc": "2026-12-12T17:34:44Z",
+      "exit_code": 0,
+      "seconds": 55.59,
+      "name": "CertG2Part1_1",
+      "workdir": "v3/formal",
+      "log_sha256": "b85cc53140cb1650c72017d75297ed4dd9a7e305e91fd35ad44d96e97b29c3d0"
+    },
+    {
+      "command": "bash experiments/search.sh",
+      "started_utc": "2026-12-12T17:33:49Z",
+      "ended_utc": "2026-12-12T17:35:28Z",
+      "exit_code": 0,
+      "seconds": 99.37,
+      "name": "search",
+      "workdir": "v3",
+      "log_sha256": "68b1aeb3ee032d141cada05fe529b58de8f9cbc58bb8fd4cdb7e2aae062d8de2"
+    },
+    {
+      "command": "lake build C94.CertG2Part2_1",
+      "started_utc": "2026-12-12T17:33:58Z",
+      "ended_utc": "2026-12-12T17:34:14Z",
+      "exit_code": 0,
+      "seconds": 16.01,
+      "name": "CertG2Part2_1",
+      "workdir": "v3/formal",
+      "log_sha256": "ac2799452bbcb2badcff84ce39ad7251a1ffece9802bf900764df966dc000b8d"
+    },
+    {
+      "command": "lake build C94.CertG2Part4_2",
+      "started_utc": "2026-12-12T17:34:14Z",
+      "ended_utc": "2026-12-12T17:35:15Z",
+      "exit_code": 0,
+      "seconds": 61.45,
+      "name": "CertG2Part4_2",
+      "workdir": "v3/formal",
+      "log_sha256": "a2f683ed2ea8d2c27781619e63d7d53c8d780af83a2849d57c66d159d3bbfe71"
+    },
+    {
+      "command": "bash regenerate.sh",
+      "started_utc": "2026-12-12T17:34:24Z",
+      "ended_utc": "2026-12-12T17:34:32Z",
+      "exit_code": 0,
+      "seconds": 8.19,
+      "name": "regen",
+      "workdir": "v3",
+      "log_sha256": "11874a0cf8166f34a132112dd091f9c1a37cf1cc047b7126671e3984e2491cee"
+    },
+    {
+      "command": "python3 verify/pack_test.py",
+      "started_utc": "2026-12-12T17:34:32Z",
+      "ended_utc": "2026-12-12T17:34:38Z",
+      "exit_code": 0,
+      "seconds": 5.69,
+      "name": "smoke",
+      "workdir": "v3",
+      "log_sha256": "c7f5f8c36c9763901e5e93e1c7504348834a8cfc4207072bac50b6015e3dbd9d"
+    },
+    {
+      "command": "lake build C94.CertG2Part3_2",
+      "started_utc": "2026-12-12T17:34:44Z",
+      "ended_utc": "2026-12-12T17:35:36Z",
+      "exit_code": 0,
+      "seconds": 51.69,
+      "name": "CertG2Part3_2",
+      "workdir": "v3/formal",
+      "log_sha256": "6ef25c5d2677c5b1f25a64833303507a5f0ddf01e007218b15feb9dd65659716"
+    },
+    {
+      "command": "lake build C94.CertG2Part0_2",
+      "started_utc": "2026-12-12T17:34:58Z",
+      "ended_utc": "2026-12-12T17:36:08Z",
+      "exit_code": 0,
+      "seconds": 70.03,
+      "name": "CertG2Part0_2",
+      "workdir": "v3/formal",
+      "log_sha256": "c4b3a582404a4e71a56066ebacaa100f79e01aa77b53ce6b43da7ab27096143a"
+    },
+    {
+      "command": "lake build C94.CertG2Part1_2",
+      "started_utc": "2026-12-12T17:35:16Z",
+      "ended_utc": "2026-12-12T17:36:05Z",
+      "exit_code": 0,
+      "seconds": 49.29,
+      "name": "CertG2Part1_2",
+      "workdir": "v3/formal",
+      "log_sha256": "0c213b9177c8e6dcf63a0cb80d3979f4b7e4a8278319eddc1184fbe94bddad9f"
+    },
+    {
+      "command": "lake build C94.CertG2Part2_2",
+      "started_utc": "2026-12-12T17:35:36Z",
+      "ended_utc": "2026-12-12T17:35:55Z",
+      "exit_code": 0,
+      "seconds": 18.57,
+      "name": "CertG2Part2_2",
+      "workdir": "v3/formal",
+      "log_sha256": "0393112fd329b55d2f9b060907767e240391487140b94a50700a3f01f4d20d80"
+    },
+    {
+      "command": "lake build C94.CertG2Part4_3",
+      "started_utc": "2026-12-12T17:35:55Z",
+      "ended_utc": "2026-12-12T17:36:45Z",
+      "exit_code": 0,
+      "seconds": 50.79,
+      "name": "CertG2Part4_3",
+      "workdir": "v3/formal",
+      "log_sha256": "d91ff42e738e46a116923dc57d280514620f3b409f0c769c38ae908224a7453f"
+    },
+    {
+      "command": "lake build C94.CertG2Part3_3",
+      "started_utc": "2026-12-12T17:36:05Z",
+      "ended_utc": "2026-12-12T17:38:00Z",
+      "exit_code": 0,
+      "seconds": 115.32,
+      "name": "CertG2Part3_3",
+      "workdir": "v3/formal",
+      "log_sha256": "cb22f33e49e698c33987bcdefcd489f0b62f9621564f36c6a5342da8d5c7e247"
+    },
+    {
+      "command": "lake env lean ../experiments/Obstruction.lean",
+      "started_utc": "2026-12-12T17:36:07Z",
+      "ended_utc": "2026-12-12T17:36:13Z",
+      "exit_code": 0,
+      "seconds": 5.75,
+      "name": "deduce",
+      "workdir": "v3/formal",
+      "log_sha256": "176ea52a8f10ffd818576eda19ab43ed35499dbf6b0bb20c2007e29495186f78"
+    },
+    {
+      "command": "lake build C94.CertG2Part0_3",
+      "started_utc": "2026-12-12T17:36:08Z",
+      "ended_utc": "2026-12-12T17:37:11Z",
+      "exit_code": 0,
+      "seconds": 62.12,
+      "name": "CertG2Part0_3",
+      "workdir": "v3/formal",
+      "log_sha256": "cd96c2dae50a50633b3322ab35606fa8fe04fd0f300b501bcbcf1c408e571c6f"
+    },
+    {
+      "command": "python3 experiments/obstruction.py",
+      "started_utc": "2026-12-12T17:36:38Z",
+      "ended_utc": "2026-12-12T17:36:38Z",
+      "exit_code": 0,
+      "seconds": 0.04,
+      "name": "restriction",
+      "workdir": "v3",
+      "log_sha256": "87ad1255c5f0942a8569b9a9e32a7f874630c14578f1e9cc2c1fbcf56cb54160"
+    },
+    {
+      "command": "lake build C94.CertG2Part1_3",
+      "started_utc": "2026-12-12T17:36:45Z",
+      "ended_utc": "2026-12-12T17:37:35Z",
+      "exit_code": 0,
+      "seconds": 49.92,
+      "name": "CertG2Part1_3",
+      "workdir": "v3/formal",
+      "log_sha256": "dfc8bd4b1fd040064e7362aa522524b8e9d5ee2a14ca669145cde5262e1f6054"
+    },
+    {
+      "command": "lake build C94.CertG2Part2_3",
+      "started_utc": "2026-12-12T17:37:11Z",
+      "ended_utc": "2026-12-12T17:37:41Z",
+      "exit_code": 0,
+      "seconds": 30.44,
+      "name": "CertG2Part2_3",
+      "workdir": "v3/formal",
+      "log_sha256": "f3e23884a804a44325382d583aaf7e597b59aa6a18784c15c6193c5e83d55fcc"
+    },
+    {
+      "command": "bash experiments/negative.sh",
+      "started_utc": "2026-12-12T17:37:19Z",
+      "ended_utc": "2026-12-12T17:37:20Z",
+      "exit_code": 0,
+      "seconds": 1.36,
+      "name": "guards",
+      "workdir": "v3",
+      "log_sha256": "0f43d25343d78ba6309f3450d7f879a24831457cb3469fb808b7ab53f954c4fa"
+    },
+    {
+      "command": "bash replay.sh",
+      "started_utc": "2026-12-12T17:37:20Z",
+      "ended_utc": "2026-12-12T17:41:09Z",
+      "exit_code": 0,
+      "seconds": 229.01,
+      "name": "replay",
+      "workdir": "v3",
+      "log_sha256": "aa94507d48c21001561b013654233d352de621773b9a46f685c49a0aa5116431"
+    },
+    {
+      "command": "lake build C94.CertG2Part4_4",
+      "started_utc": "2026-12-12T17:37:35Z",
+      "ended_utc": "2026-12-12T17:38:49Z",
+      "exit_code": 0,
+      "seconds": 73.46,
+      "name": "CertG2Part4_4",
+      "workdir": "v3/formal",
+      "log_sha256": "1351b219efc5eed53431fbd3780d572dddf696ed9d832bc1f81177f99aff6f52"
+    },
+    {
+      "command": "lake build C94.CertG2Part3_4",
+      "started_utc": "2026-12-12T17:37:41Z",
+      "ended_utc": "2026-12-12T17:38:56Z",
+      "exit_code": 0,
+      "seconds": 74.8,
+      "name": "CertG2Part3_4",
+      "workdir": "v3/formal",
+      "log_sha256": "a9bc760755400d2fbaa34c0304b2fadaf335b76f6538e1b2a0732ad011837aa9"
+    },
+    {
+      "command": "lake build C94.CertG2Part0_4",
+      "started_utc": "2026-12-12T17:38:00Z",
+      "ended_utc": "2026-12-12T17:38:14Z",
+      "exit_code": 0,
+      "seconds": 13.53,
+      "name": "CertG2Part0_4",
+      "workdir": "v3/formal",
+      "log_sha256": "c44fe8219c9a39ef66fefd89f208e40ef0d54a670638e0aeeea1bca95d0d3002"
+    },
+    {
+      "command": "lake build C94.CertG2Part1_4",
+      "started_utc": "2026-12-12T17:38:14Z",
+      "ended_utc": "2026-12-12T17:38:39Z",
+      "exit_code": 0,
+      "seconds": 25.15,
+      "name": "CertG2Part1_4",
+      "workdir": "v3/formal",
+      "log_sha256": "34b067ce4b687b6901f3399e39febb2c271f2f2079da3a1833b59ccd4a971752"
+    },
+    {
+      "command": "lake build C94.CertG2Part2_4",
+      "started_utc": "2026-12-12T17:38:39Z",
+      "ended_utc": "2026-12-12T17:38:57Z",
+      "exit_code": 0,
+      "seconds": 18.43,
+      "name": "CertG2Part2_4",
+      "workdir": "v3/formal",
+      "log_sha256": "1a2df00f237be2dcfb26ab92e803031bd9aeaf5a965d4283d4708a03e5d55654"
+    },
+    {
+      "command": "lake build C94.CertG2Part4_5",
+      "started_utc": "2026-12-12T17:38:49Z",
+      "ended_utc": "2026-12-12T17:40:38Z",
+      "exit_code": 0,
+      "seconds": 108.94,
+      "name": "CertG2Part4_5",
+      "workdir": "v3/formal",
+      "log_sha256": "def7a9bcb8cd6b6eaf33a648b9f16d6553536b7db58ad865187ba2873d5466d1"
+    },
+    {
+      "command": "lake build C94.CertG2Part3_5",
+      "started_utc": "2026-12-12T17:38:56Z",
+      "ended_utc": "2026-12-12T17:39:15Z",
+      "exit_code": 0,
+      "seconds": 19.54,
+      "name": "CertG2Part3_5",
+      "workdir": "v3/formal",
+      "log_sha256": "561dce1ccd9d90b37869134c13e8b64821257c2385a3aebadafe44d38285aa35"
+    },
+    {
+      "command": "lake build C94.CertG2Part4_6",
+      "started_utc": "2026-12-12T17:38:57Z",
+      "ended_utc": "2026-12-12T17:40:05Z",
+      "exit_code": 0,
+      "seconds": 67.96,
+      "name": "CertG2Part4_6",
+      "workdir": "v3/formal",
+      "log_sha256": "a85752d96446f6cad4316642710a0bfef62348df31fb61572f9367c036bc5ade"
+    },
+    {
+      "command": "lake build C94.CertG2Check0",
+      "started_utc": "2026-12-12T17:40:38Z",
+      "ended_utc": "2026-12-12T17:40:39Z",
+      "exit_code": 0,
+      "seconds": 1.25,
+      "name": "CertG2Check0",
+      "workdir": "v3/formal",
+      "log_sha256": "c081c302883f3c53efa6492f062fbd497a2b7f495a34beaf2370ba3ec3e15425"
+    },
+    {
+      "command": "lake build C94.CertG2Check1",
+      "started_utc": "2026-12-12T17:40:38Z",
+      "ended_utc": "2026-12-12T17:40:39Z",
+      "exit_code": 0,
+      "seconds": 1.35,
+      "name": "CertG2Check1",
+      "workdir": "v3/formal",
+      "log_sha256": "d21a9f7bba75fa4327faef4e519d06721f4ee992b69d150c5b6ccc290b795f60"
+    },
+    {
+      "command": "lake build C94.CertG2Check2",
+      "started_utc": "2026-12-12T17:40:38Z",
+      "ended_utc": "2026-12-12T17:40:39Z",
+      "exit_code": 0,
+      "seconds": 1.06,
+      "name": "CertG2Check2",
+      "workdir": "v3/formal",
+      "log_sha256": "62dde0fbd44dc24676112fb47b62b1c8afc9be4291aab126b57b7dceae661672"
+    },
+    {
+      "command": "lake build C94.CertG2Check3",
+      "started_utc": "2026-12-12T17:40:39Z",
+      "ended_utc": "2026-12-12T17:40:40Z",
+      "exit_code": 0,
+      "seconds": 1.09,
+      "name": "CertG2Check3",
+      "workdir": "v3/formal",
+      "log_sha256": "d3f7c20cd05e981d96d01ae6b950528bfd0d7fdfc0f8e6d1a8a02f08ff5c2dfa"
+    },
+    {
+      "command": "lake build C94.CertG2Check4",
+      "started_utc": "2026-12-12T17:40:39Z",
+      "ended_utc": "2026-12-12T17:41:16Z",
+      "exit_code": 0,
+      "seconds": 37.32,
+      "name": "CertG2Check4",
+      "workdir": "v3/formal",
+      "log_sha256": "1dd2259eed1b2506a93e28935a212e3e9de4008ef18c2380f71deb30b64bce8b"
+    },
+    {
+      "command": "lake build C94.ProofAudit",
+      "started_utc": "2026-12-12T17:41:16Z",
+      "ended_utc": "2026-12-12T17:41:30Z",
+      "exit_code": 0,
+      "seconds": 13.74,
+      "name": "main",
+      "workdir": "v3/formal",
+      "log_sha256": "737fdee4194c0aeb37db7a749c90f99211243ad083c3244d0465a6ade02f7a7f"
+    },
+    {
+      "command": "lake env lean C94/ProofAudit.lean",
+      "started_utc": "2026-12-12T17:41:30Z",
+      "ended_utc": "2026-12-12T17:41:32Z",
+      "exit_code": 0,
+      "seconds": 1.78,
+      "name": "axioms",
+      "workdir": "v3/formal",
+      "log_sha256": "2b26f482d970db92e562031345cb0f3ef35311be0f374da8e93d0b954d7497df"
+    },
+    {
+      "command": "bash lean-check.sh",
+      "started_utc": "2026-12-12T17:41:34Z",
+      "ended_utc": "2026-12-12T17:42:09Z",
+      "exit_code": 0,
+      "seconds": 35.05,
+      "name": "finalcheck",
+      "workdir": "v3",
+      "log_sha256": "786ebfa7d3d4d57870d3195e1417f8a0348043c41d273b9ffaebdd3b2f056bff"
+    }
+  ],
+  "earlier_attempts": [
+    {
+      "command": "./v4 certificate/bounds certificate/proportions certificate/duals 15703898/10000000 certificate/bands",
+      "started_utc": "2026-12-12T17:31:25Z",
+      "ended_utc": "2026-12-12T17:32:10Z",
+      "exit_code": 1,
+      "seconds": 45.03,
+      "note": "The initial class 342 pattern was exceeded in row 2999 by a class 321 pattern. Both values are now checked and the original seed is used only as a pruning aid."
+    },
+    {
+      "command": "lake env lean ../experiments/Obstruction.lean",
+      "started_utc": "2026-12-12T17:35:51Z",
+      "ended_utc": "2026-12-12T17:35:52Z",
+      "exit_code": 1,
+      "seconds": 0.85,
+      "note": "Missing import in an initial version of the optional inequality lemma. The final file uses C94.Defs and compiled successfully."
+    },
+    {
+      "command": "First Python pricing run",
+      "started_utc": "2026-12-12T17:31:25Z",
+      "ended_utc": null,
+      "note": "Ended without a completion log when the first witness check failed. Replaced by fractions2 and replay."
+    }
+  ],
+  "sha256": {
+    "certificate/bands": "f31ccf16b248a5059b0c395b99bc9b0f0046afa4225e41264b4da3bc54207b0f",
+    "certificate/bounds": "b24a3b9b653915451b4fc49e07ed6d77ba82d17e035084e8a4821423219d7458",
+    "certificate/closure": "72e11d7f65f63cc6bd3e8addb5b360c1d782ecc707220f3131567f1729e11126",
+    "certificate/duals": "d9029a871dfce3d4c9ad31330d236861526595a042fe33b9edc73edc1663b1f6",
+    "certificate/global-anchors": "a021095c0e48be44b0f8949a24cd5964d4125f8b8d7a0591ec3d8fe8d789f13b",
+    "certificate/proportions": "5e669c65954da0aac19aa07fc7961732578cface5abdc93e39999e7d3928908a",
+    "certificate/reserves": "6f5057c24219756a0eb790aabf558ca910e7b9bc5c3afa2148c6d4a76828914b",
+    "certificate/tiny-weights": "8853d0640ee4b20a3d4c8c45e73bab77e924d73e500334c5f00864904782f2e7",
+    "experiments/Obstruction.lean": "a37a3347369ffba6881062cb5d4295f0d0e3fe359eaa9286ff6625cbc996e820",
+    "formal/C94/ProofAudit.lean": "1de25e1fd4eec609981dcb063e089b6149b39f639c7c08c8b9a66bfb9548ec42",
+    "formal/Solution.lean": "142b258ae2fe8dd3010bc844f1be26977a7b88cb9dd9f2bdd950b42a1567516d",
+    "formal/lake-manifest.json": "f89b3879d13c74cba35503a44ad67d6e81cca2b7340c8cf8ef207f089f27c23c",
+    "results/axioms.txt": "2b26f482d970db92e562031345cb0f3ef35311be0f374da8e93d0b954d7497df",
+    "results/checks.log": "c82a774ed5e2c0a750c926182ef2402f9c973b8e10a181e191da0c9ca5e355e6",
+    "results/maximum.txt": "023b178aaf7532a7f59b963282c9dc700a50da13edd7b957a00fdb7f7bd07722",
+    "results/toolchain.txt": "3d6b288a0b64a34e953929eb0156fe0b8237941af686536034f24323ea09e3ff",
+    "results/upper.trace": "21d6d44fc27a3c275dd66a98dcea8c48352b45cd42caef2dfec014d73ab0d5bf"
+  }
+}
