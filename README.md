@@ -10,6 +10,8 @@ $$
 
 Bins have unit capacity. Placement is deterministic, online and irrevocable. The additive term is independent of the input, so the [asymptotic competitive ratio in problem 94a](https://teorth.github.io/optimizationproblems/constants/94a.html) is at most **1.5703898**. This is an AI-assisted, self-published upper bound. The exact optimum remains open.
 
+**GitHub v3 release · 2026-12-12 17:44:02 UTC** · [Publication record](PUBLICATION-v3.json) · [Source commit 44349963baf4](https://github.com/deletfsi/c94-online-bin-packing/commit/44349963baf4124fa9602c781d34da3c8dc7c46d)
+
 ## What changed in v3
 
 We retained [Kirschenman's v4 state machine](https://github.com/willk30/optimization-certificates/tree/5ce59e34645335e3b0a3c98030d94f0182ae010a/online-bin-packing-v4) and [Song's size classes](https://github.com/factory-yang-song/c94-online-bin-packing-certificates/tree/76b14218382542d081d7cf2c809994635f485afe/2026-12-08-1.570399837926). We split five intervals just above $1/3$ and removed 14 redundant breakpoints elsewhere. Two [search passes](v3/experiments/search.sh) updated 97 large classes, 298 small classes and the tiny pool. The formal coefficient improves on v2 by exactly $0.00000514$. The additive term stays at 8,779 bins.
@@ -46,7 +48,7 @@ bash lean-check.sh --fetch
 
 | Release | Research snapshot | Verification | Evidence |
 | --- | --- | --- | --- |
-| [v3](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v3) | Refined partition above one third and joint share search | [UTC record](v3/results/verification.json) | [Hashes](v3/SHA256SUMS) · [Credits](v3/NOTICE.md) |
+| [v3](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v3) | Refined partition above one third and joint share search | [UTC record](v3/results/verification.json) | [Publication](PUBLICATION-v3.json) · [Hashes](v3/SHA256SUMS) · [Credits](v3/NOTICE.md) |
 | [v2](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v2) | Joint share and price search with a new container type | [UTC record](v2/results/verification.json) | [Publication](PUBLICATION-v2.json) · [Hashes](v2/SHA256SUMS) · [Credits](v2/NOTICE.md) |
 | [v1](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v1) | Two large-class quota transfers | [UTC record](v1/results/verification.json) | [Publication](PUBLICATION.json) · [Hashes](v1/SHA256SUMS) · [Credits](v1/NOTICE.md) |
 
