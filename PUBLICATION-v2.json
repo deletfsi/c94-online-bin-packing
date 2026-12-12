@@ -1,0 +1,38 @@
+{
+  "version": "v2",
+  "title": "C94 upper bound for classical deterministic online bin packing",
+  "bound": "1.57039494",
+  "exact_coefficient": "157039494/100000000",
+  "additive_constant": 8779,
+  "repository": "https://github.com/deletfsi/c94-online-bin-packing",
+  "repository_id": 1494071283,
+  "repository_created_utc": "2026-12-12T15:46:20Z",
+  "verified_utc": "2026-12-12T17:17:07Z",
+  "verification_log": "https://github.com/deletfsi/c94-online-bin-packing/blob/153b58ba8e287ae2ed9d43df8b498a7729756869/v2/results/verification.json",
+  "source_commit": "153b58ba8e287ae2ed9d43df8b498a7729756869",
+  "source_commit_url": "https://github.com/deletfsi/c94-online-bin-packing/commit/153b58ba8e287ae2ed9d43df8b498a7729756869",
+  "source_commit_time_utc": "2026-12-12T17:18:26Z",
+  "source_tree": "becfcbb408293109ed99f35178121e6862d66046",
+  "manifest_path": "v2/SHA256SUMS",
+  "manifest_sha256": "bc29c95a4f138eca0b8d6ba955de9b727e4bb6909fec8447932d685997809c32",
+  "github_release": {
+    "id": 479670249,
+    "url": "https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v2",
+    "api": "https://api.github.com/repos/deletfsi/c94-online-bin-packing/releases/479670249",
+    "tag": "refs/tags/v2",
+    "tag_target": "153b58ba8e287ae2ed9d43df8b498a7729756869",
+    "published_at": "2026-12-12T17:18:31Z",
+    "public_event_id": "23227951208",
+    "public_event_type": "ReleaseEvent",
+    "public_event_utc": "2026-12-12T17:18:31Z"
+  },
+  "first_v2_pages_build": {
+    "site": "https://deletfsi.github.io/c94-online-bin-packing/",
+    "commit": "153b58ba8e287ae2ed9d43df8b498a7729756869",
+    "created_at": "2026-12-12T17:18:28Z",
+    "status": "built",
+    "updated_at": "2026-12-12T17:18:46Z"
+  },
+  "previous_version": "https://github.com/deletfsi/c94-online-bin-packing/blob/153b58ba8e287ae2ed9d43df8b498a7729756869/PUBLICATION.json",
+  "note": "GitHub supplied the release, public event and Pages timestamps. The verification time uses the build environment clock. Check the full source commit and the manifest digest to identify this snapshot. The GitHub events feed has limited retention. These records document publication and do not establish scientific priority or independent review."
+}
