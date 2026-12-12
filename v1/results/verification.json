@@ -1,0 +1,150 @@
+{
+  "snapshot": "v1",
+  "result": "pass",
+  "started_utc": "2026-12-12T15:31:09Z",
+  "ended_utc": "2026-12-12T15:45:56Z",
+  "clock": "UTC from the verification environment. Release publication is timed separately by GitHub.",
+  "scope": "Local build from empty project outputs with cached dependencies. Some steps overlap. Durations are measured with a monotonic clock. Temporary checkout paths are normalized.",
+  "lean": "v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "exact_coefficient": "215804999603163010344655795221312874335222354884581207573/137420436989593456794982737720539207538000000000000000000",
+  "additive_constant": 8778,
+  "rows": 3000,
+  "previous_maximum_rows": [
+    1769,
+    1783
+  ],
+  "maximum_row": 1568,
+  "checks": [
+    {
+      "command": "bash regenerate.sh",
+      "started_utc": "2026-12-12T15:31:09Z",
+      "ended_utc": "2026-12-12T15:31:15Z",
+      "exit_code": 0,
+      "seconds": 5.64,
+      "directory": "v1",
+      "log": "results/regen.log",
+      "log_sha256": "2d292abd42e496d7b9761a12453f61efac10d7475ce484c1d1e05569943386c1"
+    },
+    {
+      "command": "bash replay.sh --both",
+      "started_utc": "2026-12-12T15:31:09Z",
+      "ended_utc": "2026-12-12T15:34:00Z",
+      "exit_code": 0,
+      "seconds": 170.96,
+      "directory": "v1",
+      "log": "results/replay.log",
+      "log_sha256": "df84f4ef6a4f689798ef86e3936259b85d742275f57805b2510dadb6a7d9e8e9"
+    },
+    {
+      "command": "python3 verify/pack_test.py",
+      "started_utc": "2026-12-12T15:31:09Z",
+      "ended_utc": "2026-12-12T15:31:14Z",
+      "exit_code": 0,
+      "seconds": 4.85,
+      "directory": "v1",
+      "log": "results/smoke.log",
+      "log_sha256": "e4822b69f31e0fc65499df98f7669a697374276066d86041de04997285ef4316"
+    },
+    {
+      "command": "lake build C94.PricingExec",
+      "started_utc": "2026-12-12T15:31:09Z",
+      "ended_utc": "2026-12-12T15:31:48Z",
+      "exit_code": 0,
+      "seconds": 38.82,
+      "directory": "v1/formal",
+      "log": "results/init.log",
+      "log_sha256": "8f8ac3e992535663d3f6abf479cff9f1d701bfa03c8692e955e6c280a5814571"
+    },
+    {
+      "command": "lake build C94.CertG2Check0",
+      "started_utc": "2026-12-12T15:31:48Z",
+      "ended_utc": "2026-12-12T15:42:18Z",
+      "exit_code": 0,
+      "seconds": 630.09,
+      "directory": "v1/formal",
+      "log": "results/g0.log",
+      "log_sha256": "167511dabafdbf6173042a84acf4e3f00e6456004345ae45d974e4406ba03ced"
+    },
+    {
+      "command": "lake build C94.CertG2Check1",
+      "started_utc": "2026-12-12T15:31:48Z",
+      "ended_utc": "2026-12-12T15:35:48Z",
+      "exit_code": 0,
+      "seconds": 239.62,
+      "directory": "v1/formal",
+      "log": "results/g1.log",
+      "log_sha256": "c012cf7b721288184c1fbf2cdb0cc439ca09fdbd6dfe116efe7c21f0ef87fb8b"
+    },
+    {
+      "command": "lake build C94.CertG2Check4",
+      "started_utc": "2026-12-12T15:31:48Z",
+      "ended_utc": "2026-12-12T15:45:11Z",
+      "exit_code": 0,
+      "seconds": 803.15,
+      "directory": "v1/formal",
+      "log": "results/g4.log",
+      "log_sha256": "0a9f150b44ac1ef170af94523bfa5162f7ebaa9dcadd2eb8ce41a87f2a5d18d6"
+    },
+    {
+      "command": "bash compare_feng.sh \"$d/upstream\" \"$d/comparison\"",
+      "started_utc": "2026-12-12T15:34:55Z",
+      "ended_utc": "2026-12-12T15:36:03Z",
+      "exit_code": 0,
+      "seconds": 68.48,
+      "directory": "v1",
+      "log": "results/feng.log",
+      "log_sha256": "093a32920f6197c83839a5efeca274d9b2206fe0784e9103546a8edacb2a23a6"
+    },
+    {
+      "command": "lake build C94.CertG2Check2",
+      "started_utc": "2026-12-12T15:35:48Z",
+      "ended_utc": "2026-12-12T15:39:06Z",
+      "exit_code": 0,
+      "seconds": 198.18,
+      "directory": "v1/formal",
+      "log": "results/g2.log",
+      "log_sha256": "7815f88ae5224d8aa2537cbf1b614314de78f1c59fecf4bb074c8b57ba9525c7"
+    },
+    {
+      "command": "lake build C94.CertG2Check3",
+      "started_utc": "2026-12-12T15:39:06Z",
+      "ended_utc": "2026-12-12T15:44:33Z",
+      "exit_code": 0,
+      "seconds": 326.83,
+      "directory": "v1/formal",
+      "log": "results/g3.log",
+      "log_sha256": "a8fc6356bd4336aa2bf33adfe050f024c64e8886514092392afdd320ae9bb62c"
+    },
+    {
+      "command": "lake build C94.PricingCert",
+      "started_utc": "2026-12-12T15:42:18Z",
+      "ended_utc": "2026-12-12T15:45:41Z",
+      "exit_code": 0,
+      "seconds": 202.73,
+      "directory": "v1/formal",
+      "log": "results/pricing.log",
+      "log_sha256": "997163250329c45d4bdb636144cd4315c82791d9cbb3a9c02125bb62e3918e25"
+    },
+    {
+      "command": "lake build C94.ProofAudit",
+      "started_utc": "2026-12-12T15:45:41Z",
+      "ended_utc": "2026-12-12T15:45:53Z",
+      "exit_code": 0,
+      "seconds": 12.06,
+      "directory": "v1/formal",
+      "log": "results/main.log",
+      "log_sha256": "61dd5a66b92eca438d99dee057704bce3890bc3c39351b4fcf91547e2b3ae893"
+    },
+    {
+      "command": "lake env lean C94/ProofAudit.lean",
+      "started_utc": "2026-12-12T15:45:53Z",
+      "ended_utc": "2026-12-12T15:45:56Z",
+      "exit_code": 0,
+      "seconds": 2.61,
+      "directory": "v1/formal",
+      "log": "results/axioms.txt",
+      "log_sha256": "035141f476a945ddbf3a0a2a7c12ea5104c8a258eb737de5cae72c0a6bf1a5b7"
+    }
+  ]
+}

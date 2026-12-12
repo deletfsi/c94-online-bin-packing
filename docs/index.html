@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A deterministic online bin packing upper bound with a Lean 4 proof. Compare every rational row of two 3,000-row certificates.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23093834'/%3E%3Cpath d='M8 8h13v32H8zM25 8h15v16H25zM25 28h15v12H25z' fill='%23c6ef96'/%3E%3C/svg%3E">
+<title>Online bin packing · C₉₄ ≤ 1.570399602350</title>
+<style>
+:root{--fg:#132f2d;--paper:#f7f8f4;--sub:#526561;--line:#d5ded9;--pine:#0c3834;--hi:#c1f094;--key:#08644f;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif;color:var(--fg);font-variant-numeric:tabular-nums}
+body:not(.zh) [lang=zh],.zh [lang=en]{display:none}main,header,footer{width:min(1080px,92%);margin:auto}
+header,nav,.flex,.label,.control,footer{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header,.flex,footer{justify-content:space-between}header{padding:24px 0}
+a{color:var(--key);font-weight:550;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{text-decoration-thickness:2px}
+header a,nav a{color:inherit;text-decoration:none}header a:hover,nav a:hover{text-decoration:underline}
+.logo{display:flex;gap:10px;align-items:center;font-weight:750;letter-spacing:-.35px}.logo svg{width:28px}
+button,input,select{font:inherit;color:inherit;border:1px solid #bfcfc8;border-radius:7px;padding:6px 12px;background:#fff;max-width:100%}button,select{cursor:pointer}button:hover,button.active{border-color:var(--key);background:#edf7e8;color:var(--key)}
+:focus-visible{outline:3px solid #ba7419;outline-offset:3px}.pill{font-size:13px;border-radius:30px;padding:5px 13px;background:transparent}
+.hero{background:var(--pine);color:#f9fcfa;border-radius:22px;padding:clamp(24px,5vw,58px);position:relative;overflow:hidden}
+.hero .mark{position:absolute;top:0;right:0;width:32%;opacity:.24;pointer-events:none}
+.label{font:600 12px/1.5 var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--key)}.hero .label{color:var(--hi)}
+h1,h2,h3,p{margin:0}h1{font:400 clamp(28px,4.3vw,48px)/1.18 Georgia,serif;letter-spacing:-.025em;margin:20px 0 8px}h1,.value{position:relative}
+.value{font:500 clamp(25px,7.1vw,82px)/1.22 Georgia,serif;letter-spacing:-.035em;color:var(--hi);white-space:nowrap}
+.hero p{max-width:740px;color:#d1e3dc;margin-top:12px}.hero nav{margin-top:26px;gap:12px 22px}.hero nav a{font-size:15px}.hero nav .cta{background:var(--hi);color:#0b3b2d;padding:10px 18px;border-radius:8px;font-weight:650}
+section{margin:48px 0}h2{margin:7px 0 12px;font:500 clamp(28px,3.6vw,38px)/1.18 Georgia,serif;letter-spacing:-.018em}p{color:var(--sub);max-width:860px}
+.intro{display:grid;grid-template-columns:1fr 1.1fr;align-items:start;gap:40px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px}td,th{text-align:right;padding:11px 10px;border-bottom:1px solid var(--line)}th{color:var(--sub);font-size:13px;font-weight:500}td:first-child,th:first-child{text-align:left}td:nth-child(2){font-family:var(--mono)}tr:last-child td{background:#e5f2dc;font-weight:650}.detail{font-size:14px;margin-top:14px}
+.panel{background:white;padding:clamp(18px,3.8vw,36px);border:1px solid var(--line);border-radius:18px}.control{gap:8px;margin-top:20px;font-size:14px}.control input{width:95px;font-family:var(--mono);font-size:16px}
+input[type=range]{width:100%;cursor:pointer;padding:10px 0;margin:0;accent-color:#106753}
+#rowtitle{font:600 17px/1.45 var(--mono);letter-spacing:-.03em}.tag{background:#ebf1ee;border-radius:24px;padding:4px 13px;font-size:14px;font-weight:550}.down{background:#dcf1cd;color:#145637}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:17px}.grid article{border-top:1px solid var(--line);padding-top:16px}.n{font:500 clamp(16px,2.1vw,23px)/1.4 var(--mono);letter-spacing:-.04em;margin:5px 0 15px;overflow-wrap:anywhere}
+.rat{font:13px/1.6 var(--mono);overflow-wrap:anywhere;color:var(--sub)}.rat div+div{border-top:1px solid #a8bdb4;margin-top:5px;padding-top:5px}.notes{font-size:14px;padding-top:18px}
+pre{margin:0;padding:21px 23px;border-radius:13px;font:14px/1.8 var(--mono);overflow:auto;background:#e8efea}footer{border-top:1px solid var(--line);padding:24px 0 42px;color:var(--sub);font-size:13px}footer p{max-width:750px}code{font-family:var(--mono);font-size:.95em}
+@media(max-width:820px){.intro{grid-template-columns:minmax(0,1fr);gap:18px}.hero .mark{width:38%;opacity:.16}.grid{grid-template-columns:minmax(0,1fr);gap:14px}section{margin:34px 0}}
+@media(max-width:510px){header{font-size:14px;padding:14px 0}header,header nav{gap:9px}.hero{border-radius:15px;padding:24px 19px}.hero nav{gap:14px}.hero nav a{font-size:14px}.hero nav .cta{padding:8px 13px}.hero p,p{font-size:15px}.value{font-size:8.15vw}table{font-size:12.5px}td,th{padding:9px 3px}th{font-size:12px}.control{gap:6px}button,select{padding:6px 8px}.pill{padding:4px 10px}.rat{font-size:12px}.flex{gap:6px}pre{font-size:12.5px;padding:14px}.label{font-size:11px}.grid{margin-top:10px}}
+</style>
+</head>
+<body>
+<header><a class="logo" href="https://teorth.github.io/optimizationproblems/constants/94a.html"><svg viewBox="0 0 28 28" fill="#0c5144" aria-hidden="true"><rect x="1" y="1" width="11" height="26" rx="2"/><rect x="15" y="1" width="12" height="15" rx="2"/><rect x="15" y="19" width="12" height="8" rx="2"/></svg><span lang="en">Problem 94a</span><span lang="zh">问题 94a</span></a><nav><a href="https://github.com/deletfsi/c94-online-bin-packing">GitHub <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a><button class="pill" id="language" type="button">中文</button></nav></header>
+<main>
+<div class="hero">
+<svg viewBox="0 0 320 315" class="mark" aria-hidden="true" fill="none" stroke="#b9ebad" stroke-width="1.3"><defs><g id="bin"><rect x="2" y="2" width="72" height="148" rx="5"/><rect x="6" y="65" width="64" height="81" rx="3" fill="#6aaa7e"/><rect x="6" y="39" width="64" height="22" rx="3"/><path d="M6 15h64v20H6z"/></g></defs><g transform="rotate(20 200 120)"><use href="#bin" x="25" y="-105"/><use href="#bin" x="105" y="-45"/><use href="#bin" x="185" y="-95"/><use href="#bin" x="265" y="-10"/><use href="#bin" x="185" y="65"/><use href="#bin" x="265" y="150"/></g></svg>
+<div class="label">v1 &nbsp; / &nbsp; Lean 4 + Mathlib</div>
+<h1><span lang="en">Online bin packing</span><span lang="zh">一维在线装箱</span></h1>
+<div class="value">C₉₄ ≤ 1.570399602350</div>
+<p lang="en">For every finite stream of real item sizes in (0, 1], the algorithm uses at most <strong>R · OPT + 8,778</strong> unit bins. Placement is deterministic and irrevocable. The bound above rounds the exact coefficient R upward.</p>
+<p lang="zh">对任意有限的实数尺寸序列，每件物品到达时立即决定去向，此后不可移动。该确定性算法最多使用 <strong>R · OPT + 8,778</strong> 个单位箱。上面的数字由精确系数 R 向上取整得到。</p>
+<nav><a class="cta" href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/formal/Solution.lean"><span lang="en">Read the Lean proof</span><span lang="zh">查看 Lean 定理</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a><a href="#rows"><span lang="en">Explore 3,000 rows</span><span lang="zh">逐行看证书</span> ↓</a><a href="https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v1"><span lang="en">Release v1</span><span lang="zh">v1 发布记录</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></nav>
+</div>
+<section class="intro">
+<div><div class="label">01 &nbsp; / &nbsp; <span lang="en">Comparison</span><span lang="zh">纪录比较</span></div>
+<h2 lang="en">Two changes to the table</h2><h2 lang="zh">只调整两类配额</h2>
+<p lang="en">In classes 309 and 312, we shift 1/300000 of the container quota from singles to pairs. The largest certified row drops by about 0.000000235576 relative to Song. Smaller coefficients give stronger asymptotic bounds.</p>
+<p lang="zh">第 309 和 312 类各把 1/300000 的容器配额从单件转给双件。全表最大值比 Song 降低约 0.000000235576。渐近上界越小越好。</p>
+<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/METHOD.md">Method</a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/PROOF.zh-CN.md">中文证明</a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/NOTICE.md"><span lang="en">Sources</span><span lang="zh">来源与修改</span></a></p></div>
+<div><table><thead><tr><th><span lang="en">Certificate</span><span lang="zh">证书</span></th><th><span lang="en">Upper bound¹</span><span lang="zh">上界¹</span></th><th><span lang="en">Additive</span><span lang="zh">附加常数</span></th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/willk30/c94-upper-bound-lean4/tree/9ccd0394952091f138edb11ebf2bed83c7e87043">Kirschenman</a></td><td>1.570479158429</td><td>7,015</td></tr>
+<tr><td><a href="https://github.com/teorth/optimizationproblems/pull/621">Feng #621</a></td><td>1.570479140232</td><td>7,015</td></tr>
+<tr><td><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/results/song.txt">Song</a></td><td>1.570399837926</td><td>8,778</td></tr>
+<tr><td><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/results/maximum.txt">v1</a></td><td>1.570399602350</td><td>8,778</td></tr>
+</tbody></table>
+<p class="detail" lang="en">¹ Rounded upward to 12 decimal places. The tracker marks Song as unverified (Dec 12, 2026). Feng has a smaller additive term. A lower asymptotic coefficient alone does not imply fewer bins on each input.</p>
+<p class="detail" lang="zh">¹ 上界均向上取整到小数点后 12 位。2026 年 12 月 12 日，纪录页将 Song 标为待核验。Feng 的附加常数更小。渐近系数的改进无法保证在每个有限输入上都用更少的箱子。</p></div></section>
+<section class="panel" id="rows">
+<div class="label">02 &nbsp; / &nbsp; <span lang="en">Exact arithmetic</span><span lang="zh">精确分数</span></div>
+<h2 lang="en">Which rows changed?</h2><h2 lang="zh">哪些行变了？</h2>
+<p lang="en">Rows 1760–1785 dropped. All 2,974 others stayed equal. Each row covers a threshold interval in the proof. Row 1568 sets the new bound, even though its value stayed fixed.</p>
+<p lang="zh">第 1760 至 1785 行下降，其余 2,974 行相同。每一行对应证明里的一个阈值区间。第 1568 行的值保持不变，却成为新的最大值。</p>
+<div class="control">
+<label for="num"><span lang="en">Row</span><span lang="zh">行号</span></label><input type="number" id="num" min="0" max="2999" step="1" value="1568">
+<button data-row="1568"><span lang="en">New peak</span><span lang="zh">新峰值</span></button><button data-row="1769"><span lang="en">Old peak</span><span lang="zh">原峰值</span></button><button data-row="2999"><span lang="en">Last row</span><span lang="zh">末行</span></button>
+<select id="changed" aria-label="Changed rows"><option value="">Changed rows (26)</option></select></div>
+<input id="scrub" type="range" min="0" max="2999" step="1" value="1568" aria-label="Select row 0 to 2999">
+<div aria-live="polite"><div class="flex"><div id="rowtitle">#1568 · (64/199, 119/370)</div><div class="tag" id="status"></div></div>
+<div class="grid"><article><div class="label">Song</div><div class="n" id="old"></div><div id="a" class="rat"></div></article>
+<article><div class="label">v1</div><div class="n" id="now"></div><div id="b" class="rat"></div></article></div></div>
+<p class="notes"><span lang="en">Decimals are truncated. The fractions are exact. Row indices start at zero.</span><span lang="zh">小数截断显示，以完整分数为准。行号从零开始。</span> &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/results/song.trace">Song <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a> &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/results/maximum.trace">v1 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></p>
+<noscript>Use the linked text traces to compare rows without JavaScript.</noscript>
+</section>
+<section class="intro">
+<div><div class="label">03 &nbsp; / &nbsp; <span lang="en">Reproduction</span><span lang="zh">复现</span></div>
+<h2 lang="en">Check the proof</h2><h2 lang="zh">复核证明</h2>
+<p lang="en">The C/GMP and Python checkers agree on every row. Lean 4.36.0 builds the proof separately with Mathlib v4.36.0. Its final theorems use only the standard axioms.</p>
+<p lang="zh">C/GMP 和 Python 逐行精确复算一致。Lean 4.36.0 与 Mathlib v4.36.0 单独构建证明，最终定理只依赖标准公理。</p>
+<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/README.md"><span lang="en">Setup</span><span lang="zh">环境准备</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/results/axioms.txt"><span lang="en">Axiom audit</span><span lang="zh">公理清单</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/SHA256SUMS">SHA-256</a></p></div>
+<div><pre>git clone --branch v1 \
+  https://github.com/deletfsi/c94-online-bin-packing.git
+cd c94-online-bin-packing/v1
+sha256sum -c SHA256SUMS
+bash replay.sh --both
+bash regenerate.sh
+bash lean-check.sh --fetch</pre>
+<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v1/v1/results/verification.json"><span lang="en">Checks completed</span><span lang="zh">验证完成</span></a> &nbsp; 2026-12-12 15:45:56 UTC</p><p class="detail" id="published"><a href="https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v1"><span lang="en">GitHub publication time</span><span lang="zh">GitHub 发布时间</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></p></div></section>
+</main>
+<footer><p lang="en">AI-assisted research, independently published on GitHub. The proof gives an upper bound. The exact optimum remains open. No endorsement by the problem maintainers is implied.</p><p lang="zh">使用 AI 辅助研究，在个人 GitHub 上公开。本结果给出一个上界，最优值仍未知。本页不代表题目维护方的认定。</p><a href="https://github.com/deletfsi/c94-online-bin-packing/tree/v1/v1">GitHub · v1 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></footer>
+<script src="rows.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+let zh=false, current=1568
+function parts(q){return q.split('/').map(BigInt)}
+function showFraction(q,n,box){
+ const [x,y]=parts(q), d=(x*10n**18n/y).toString().padStart(19,'0')
+ $(n).textContent=d.slice(0,-18)+'.'+d.slice(-18)
+ const top=document.createElement('div'), bottom=document.createElement('div')
+ top.textContent=x.toString()
+ bottom.textContent=y.toString()
+ $(box).replaceChildren(top,bottom)
+}
+function show(id){
+ current=Math.max(0,Math.min(2999,Math.trunc(Number(id))||0))
+ const [x,y,a,b]=ROWS[current]
+ $('num').value=$('scrub').value=current
+ $('changed').value=b?String(current):''
+ $('rowtitle').textContent='#'+current+'  ·  ('+x+', '+y+')'
+ showFraction(a,'old','a')
+ showFraction(b||a,'now','b')
+ $('status').classList.toggle('down',!!b)
+ $('status').textContent=b?(zh?'↓ 下降':'↓ Lower'):(zh?'相同':'Unchanged')
+ document.querySelectorAll('[data-row]').forEach(btn=>btn.classList.toggle('active',Number(btn.dataset.row)===current))
+}
+function language(cn){
+ zh=cn
+ document.body.classList.toggle('zh',zh)
+ document.documentElement.lang=zh?'zh-CN':'en'
+ $('language').textContent=zh?'English':'中文'
+ $('changed').options[0].textContent=zh?'下降的 26 行':'Changed rows (26)'
+ show(current)
+}
+ROWS.forEach((r,i)=>{if(r[3]) $('changed').add(new Option('#'+i,i))})
+$('num').onchange=()=>show($('num').value)
+$('num').onkeydown=e=>{if(e.key==='Enter')show(e.target.value)}
+$('scrub').oninput=e=>show(e.target.value)
+$('changed').onchange=e=>{if(e.target.value)show(e.target.value)}
+document.querySelectorAll('[data-row]').forEach(b=>b.onclick=()=>show(b.dataset.row))
+$('language').onclick=()=>language(!zh)
+language(navigator.language.toLowerCase().startsWith('zh'))
+</script>
+</body></html>
