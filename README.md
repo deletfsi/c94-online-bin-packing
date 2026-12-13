@@ -1,45 +1,51 @@
-# Online bin packing · C₉₄ ≤ 1.569455043498
+# Online bin packing · C₉₄ ≤ 1.569455043497823049
 
-**WU** · 13 Dec 2026
+**WU** · 13 December 2026 · [Release v4.1](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4.1)
 
-[Interactive example](https://deletfsi.github.io/c94-online-bin-packing/) · [Lean theorem](v4/formal/endpoint/Finish.lean) · [Proof guide](v4/README.md) · [中文证明](v4/PROOF.zh-CN.md) · [Release v4](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4)
+[Lean theorem](v4.1/formal/Global41.lean) · [Proof guide](v4.1/README.md) · [中文证明](v4.1/PROOF.zh-CN.md) · [Interactive example](https://deletfsi.github.io/c94-online-bin-packing/) · [Audit](v4.1/results/review.log)
 
-For every finite sequence $I$ of real item sizes in $(0,1]$, the [Temporal algorithm](v4/formal/C94/Algorithm.lean) satisfies
+For every finite sequence $I$ of arbitrary real item sizes in $(0,1]$, the [v4 Temporal algorithm](v4/formal/C94/Algorithm.lean) satisfies
 
 $$
- A(I) \le \frac{1569455043498}{1000000000000}\,\mathrm{OPT}(I)+12350.
+ A(I) \le \frac{1569455043497823049}{10^{18}}\,\mathrm{OPT}(I)+8778.
 $$
 
-Bins have unit capacity. Each decision is deterministic, online and irrevocable. This gives an **asymptotic** competitive ratio at most **1.569455043498** for [problem 94a](https://teorth.github.io/optimizationproblems/constants/94a.html). The optimal value remains open. This result is self-published and AI-assisted.
+Each item is placed irrevocably on arrival into a unit bin. The algorithm is deterministic. The coefficient gives an upper bound for [problem 94a](https://teorth.github.io/optimizationproblems/constants/94a.html). The optimal value remains open. This is an AI-assisted, self-published result.
 
-**[GitHub release v4](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4)** · 13 Dec 2026, 11:09:21 UTC · [Publication record](PUBLICATION-v4.json)
+## What changed in v4.1
 
-[Clean proof build and rational replay](https://github.com/deletfsi/c94-online-bin-packing/actions/runs/49099234839) · [94a submission by WU](https://github.com/teorth/optimizationproblems/pull/782) · [Pinned source](https://github.com/deletfsi/c94-online-bin-packing/tree/4d6155322c51c257099614de60bbb3f4cad68f93/v4)
+The algorithm and all 3,000 pricing rows are identical to v4. A sharper proof reduces the additive allowance by **3,572** from 12,350 to **8,778**. The actual bin count on each input stays the same. Rechecking the integer bounds at finer precision reduces the published coefficient by $1.76951\times 10^{-13}$. At twelve decimal places, both upper bounds round upward to 1.569455043498.
 
-## What changed in v4
+For this particular algorithm, a [five-item construction](v4.1/formal/Lower41.lean) and the [new upper bound](v4.1/formal/Global41.lean) give
 
-A new positive container from a small or tiny pool now takes the largest compatible reservation among non-temporary negative partners. This preserves smaller partners for later arrivals. A [potential on every prefix](v4/formal/C94/Barrier.lean) bounds the cost of those choices. The [accounting proof](v4/formal/C94/Temporal.lean) combines the resulting discounts with revised quotas and dual prices. The change from v3 reduces the asymptotic coefficient by **0.000934756502** and increases the additive allowance from 8,779 to 12,350. Fewer bins on every finite input are not guaranteed.
+$$
+1.569453308546379342 < R_\infty(A_{\mathrm{v4}}) \le 1.569455043497823049.
+$$
 
-The [global statement](v4/formal/endpoint/Certificate.lean) includes feasibility, no relocation, the additive inequality and both limiting conclusions. [Finish.lean](v4/formal/endpoint/Finish.lean) discharges the 3,000-row coverage proof. The [axiom report](v4/results/review.log) lists only the standard Lean axioms for the final theorem. No numerical checker output is assumed. The Python and C/GMP programs separately [replay](v4/results/replay.log) both pricing families, including two negative controls.
+The lower endpoint applies only to the fixed v4 algorithm. Achieving 1.56 would require a change in the algorithm. See the [scope and proof](v4.1/README.md) for additional restrictions on quota changes.
 
-## Verify v4
+## Verify v4.1
 
-Use Linux, Bash, Python 3.10+, elan, GCC and GMP development headers. The Lean and Mathlib versions are pinned to 4.36.0.
+Use 64-bit Linux, Bash, Python 3.10+ and elan. Lean and Mathlib are pinned to 4.36.0. Keep both the `v4` and `v4.1` directories in the checkout.
 
 ```bash
-cd v4
-sha256sum -c --quiet SHA256SUMS
+cd v4.1
 bash check_lean.sh --fetch
-bash verify.sh
+python3 replay.py
 ```
 
-A base build alone stops before the final theorem. See the [reproduction guide](v4/README.md), [formal model](v4/formal/C94/Defs.lean), [Lean audit](v4/formal/endpoint/Review.lean), [verification workflow](.github/workflows/verify-v4.yml) and [attribution](v4/NOTICE.md).
+The first command after changing directories builds the Lean proof including v4 coverage and the new finite-input bound. The Python script checks the compressed integer calculations separately. Read the [instructions](v4.1/README.md) and [credit and license notes](v4.1/NOTICE.md).
+
+## Original v4 publication
+
+[GitHub release v4](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4) · [Publication record](PUBLICATION-v4.json) · [v4 verification run](https://github.com/deletfsi/c94-online-bin-packing/actions/runs/49099234839) · [WU's v4 submission to 94a](https://github.com/teorth/optimizationproblems/pull/782) · [Original source](https://github.com/deletfsi/c94-online-bin-packing/tree/4d6155322c51c257099614de60bbb3f4cad68f93/v4)
 
 ## Versions and provenance
 
 | Release | Asymptotic upper bound | Additive term | Materials |
 | --- | ---: | ---: | --- |
-| [v4](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4) | **1.569455043498** | 12,350 | [Temporal matching](v4/README.md) · [Proof](v4/formal/endpoint/Finish.lean) · [Hashes](v4/SHA256SUMS) |
+| [v4.1](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4.1) | **1.569455043497823049** | **8,778** | [Refined analysis](v4.1/README.md) · [Proof](v4.1/formal/Global41.lean) · [Hashes](v4.1/SHA256SUMS) |
+| [v4](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4) | 1.569455043498 | 12,350 | [Temporal matching](v4/README.md) · [Proof](v4/formal/endpoint/Finish.lean) · [Hashes](v4/SHA256SUMS) |
 | [v3](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v3) | 1.5703898 | 8,779 | [Refined intervals](v3/README.md) · [Publication](PUBLICATION-v3.json) · [Hashes](v3/SHA256SUMS) |
 | [v2](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v2) | 1.57039494 | 8,779 | [Joint share and price search](v2/README.md) · [Publication](PUBLICATION-v2.json) · [Hashes](v2/SHA256SUMS) |
 | [v1](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v1) | 1.570399602350 | 8,778 | [Quota transfers](v1/README.md) · [Publication](PUBLICATION.json) · [Hashes](v1/SHA256SUMS) |

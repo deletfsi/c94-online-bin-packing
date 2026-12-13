@@ -1,10 +1,10 @@
 cff-version: 1.2.0
-message: "Please cite WU for the v4 result. See v4/NOTICE.md for the underlying work and its licenses."
-title: "C94 Temporal: A 1.569455043498 asymptotic upper bound for classical online bin packing"
+message: "Please cite WU for v4.1. See v4.1/NOTICE.md and v4/NOTICE.md for prior work."
+title: "C94 Temporal v4.1 — A sharper finite-input guarantee for classical online bin packing"
 authors:
   - family-names: "WU"
-version: "v4"
+version: "v4.1"
 date-released: "2026-12-13"
 repository-code: "https://github.com/deletfsi/c94-online-bin-packing"
-url: "https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4"
-abstract: "A deterministic irrevocable algorithm on unit bins for arbitrary real item sizes in (0,1]. Lean 4 establishes the global additive bound with coefficient 1.569455043498 and additive allowance 12350."
+url: "https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4.1"
+abstract: "A Lean 4 proof that the deterministic v4 online algorithm uses at most 1.569455043497823049 times OPT plus 8778 unit bins on every finite stream of real item sizes in (0,1]. The fixed algorithm has asymptotic ratio strictly greater than 1.569453308546379342."

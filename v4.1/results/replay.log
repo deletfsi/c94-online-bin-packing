@@ -1,0 +1,8 @@
+PASS 3000 whole-bin and 3000 residual inequalities at 1569455043497823049
+PASS at one less numerator the residual test fails at zero-based row 2706
+v4 proxy witness 1.5694550434978230463731884585619
+v4.1 upper bound 1.569455043497823049
+Coefficient decrease relative to published v4 1.76951E-13
+Surcharge 2152.88784 saving 2155.93
+Five-item load 847999/848000
+PASS arithmetic cross-check. Run check_lean.sh for the full online theorem.
