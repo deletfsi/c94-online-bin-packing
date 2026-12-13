@@ -1,0 +1,50 @@
+{
+  "description": "Classic online bin packing. Deterministic, unit capacity, irrevocable, arbitrary real sizes.",
+  "scope": "Global asymptotic upper bound for deterministic irrevocable online bin packing. The external exact proxy value is reported separately.",
+  "end_to_end_lean": true,
+  "external_review": false,
+  "external_exact_proxy_max": "44677153571571318907924235383492044799939689199903070183650490487960407143749955659/28466666666666638751138888888892552636111111111539073888888888834524000000000000000",
+  "rounded_up": "1.569455043498",
+  "additive": 12350,
+  "published_v3_lean_upper": "1.5703898",
+  "decrease_to_outward_bound": "0.000934756502",
+  "gap_above_1.56_at_outward_bound": "0.009455043498",
+  "active_row_indices_inclusive": [
+    1342,
+    2097
+  ],
+  "rows": 3000,
+  "proxy_problems": 6000,
+  "clip_seed": "The exact value of proxy pattern [342,647,722] in the residual menu of zero-based row 2706.",
+  "trace_definition": "Each column reports max(clip_seed, pricing optimum for this row and family).",
+  "trace_sha256": "c6f1748983fe83533a8323cb00d76335f42129adcf16dec8dbe4a2c4f1365dfc",
+  "negative_controls_first_rejection": {
+    "CORRUPT": 0,
+    "NO_TIME": 1342
+  },
+  "lean_theorem": "C94.Temporal.Speed.endpoint",
+  "lean_4": "v4.36.0",
+  "mathlib": "v4.36.0",
+  "note": "These are local execution timestamps and integrity hashes, not a publication or a trusted timestamp.",
+  "version": "v4",
+  "lean_global_theorem": "C94.Temporal.Speed.global_result",
+  "lean_coefficient": "1569455043498/1000000000000",
+  "audit_reports": {
+    "base": 51,
+    "v4_upper_bound": 12
+  },
+  "lean_source_files": 279,
+  "verification_scope": "The base build used a compilation cache. The endpoint modules through Finish were built from source. The release audit is limited to the upper bound. Logs document submitter runs only.",
+  "events": {
+    "search.log": {
+      "started_utc": "2026-12-13T10:31:47Z",
+      "ended_utc": "2026-12-13T10:32:00Z",
+      "sha256": "17b098a0a2a708c0d90dd9b2f73720dc4f34b134f862f94944ee39eac2aeb0ed"
+    },
+    "replay.log": {
+      "started_utc": "2026-12-13T10:31:47Z",
+      "ended_utc": "2026-12-13T10:34:31Z",
+      "sha256": "d921026bbfcf196a4f9795bbda6280731c8c6908f2f91288a2284a97c54423d6"
+    }
+  }
+}
