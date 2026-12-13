@@ -1,6 +1,6 @@
 # Online bin packing · C₉₄ ≤ 1.569455043497823049
 
-**WU** · 13 December 2026 · [Release v4.1](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4.1)
+**WU** · 13 December 2026 · [Release v4.1](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4.1) · [Publication record](PUBLICATION-v4.1.json)
 
 [Lean theorem](v4.1/formal/Global41.lean) · [Proof guide](v4.1/README.md) · [中文证明](v4.1/PROOF.zh-CN.md) · [Interactive example](https://deletfsi.github.io/c94-online-bin-packing/) · [Audit](v4.1/results/review.log)
 
