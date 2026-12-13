@@ -12,6 +12,10 @@ $$
 
 Bins have unit capacity. Each decision is deterministic, online and irrevocable. This gives an **asymptotic** competitive ratio at most **1.569455043498** for [problem 94a](https://teorth.github.io/optimizationproblems/constants/94a.html). The optimal value remains open. This result is self-published and AI-assisted.
 
+**[GitHub release v4](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4)** · 13 Dec 2026, 11:09:21 UTC · [Publication record](PUBLICATION-v4.json)
+
+[Clean proof build and rational replay](https://github.com/deletfsi/c94-online-bin-packing/actions/runs/49099234839) · [94a submission by WU](https://github.com/teorth/optimizationproblems/pull/782) · [Pinned source](https://github.com/deletfsi/c94-online-bin-packing/tree/4d6155322c51c257099614de60bbb3f4cad68f93/v4)
+
 ## What changed in v4
 
 A new positive container from a small or tiny pool now takes the largest compatible reservation among non-temporary negative partners. This preserves smaller partners for later arrivals. A [potential on every prefix](v4/formal/C94/Barrier.lean) bounds the cost of those choices. The [accounting proof](v4/formal/C94/Temporal.lean) combines the resulting discounts with revised quotas and dual prices. The change from v3 reduces the asymptotic coefficient by **0.000934756502** and increases the additive allowance from 8,779 to 12,350. Fewer bins on every finite input are not guaranteed.
