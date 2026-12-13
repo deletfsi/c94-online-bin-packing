@@ -1,5 +1,7 @@
 # C94 Temporal · v4
 
+**WU** · 13 Dec 2026
+
 [Global theorem](formal/endpoint/Finish.lean) · [Statement](formal/endpoint/Certificate.lean) · [Proof in Chinese](PROOF.zh-CN.md) · [Axiom audit](results/review.log) · [Attribution](NOTICE.md)
 
 For every finite input $I$ of real sizes in $(0,1]$, our deterministic online algorithm uses unit bins and satisfies

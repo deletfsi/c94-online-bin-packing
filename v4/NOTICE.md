@@ -1,5 +1,7 @@
 # Credit and changes
 
+**WU** · 13 Dec 2026
+
 OpenAI Codex assisted with the design, proofs, implementation, testing and writing. The upstream authors have not reviewed or endorsed the modifications. See the included licenses for their respective components.
 
 - The starting point for this experiment is the [v3 release](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v3). The Chinese proof adapts its basic machine, accounting and pricing arguments. This release changes the decision rule for new positive small and tiny containers, introduces a prefix potential, modifies the proxy menus, and recomputes shares and dual parameters. The replay starts with the intermediate table in search/start.

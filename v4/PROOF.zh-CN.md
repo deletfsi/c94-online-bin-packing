@@ -1,6 +1,6 @@
 # 经典一维在线装箱的渐近竞争比上界 1.569455043498
 
-**C94 Temporal · v4 · 2026 年 12 月 13 日**　[全局定理](formal/endpoint/Finish.lean) · [公理审计](results/review.log) · [复现步骤](README.md) · [来源与许可](NOTICE.md)
+**WU** · **C94 Temporal · v4 · 2026 年 12 月 13 日**　[全局定理](formal/endpoint/Finish.lean) · [公理审计](results/review.log) · [复现步骤](README.md) · [来源与许可](NOTICE.md)
 
 ## 1. 结论与证据范围
 

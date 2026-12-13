@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite WU for the v4 result. See v4/NOTICE.md for the underlying work and its licenses."
+title: "C94 Temporal: A 1.569455043498 asymptotic upper bound for classical online bin packing"
+authors:
+  - family-names: "WU"
+version: "v4"
+date-released: "2026-12-13"
+repository-code: "https://github.com/deletfsi/c94-online-bin-packing"
+url: "https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4"
+abstract: "A deterministic irrevocable algorithm on unit bins for arbitrary real item sizes in (0,1]. Lean 4 establishes the global additive bound with coefficient 1.569455043498 and additive allowance 12350."
