@@ -1,0 +1,69 @@
+name: Verify 94a releases v4.1 and v6
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lean 4.36.0 and exact arithmetic (${{ matrix.version }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: v4.1
+            source: 8a26e11dbe87afeedb08d955a566f68d88fbc332
+            modules: 313
+          - version: v6
+            source: 7fb098dcc2a09a6dd4c75fe4125a3888adafb3ee
+            modules: 317
+    defaults:
+      run:
+        working-directory: ${{ matrix.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: ${{ matrix.source }}
+      - name: Check the published commit and SHA-256 manifests
+        run: |
+          git rev-parse HEAD
+          test "$(git rev-parse HEAD)" = "${{ matrix.source }}"
+          sha256sum --quiet -c SHA256SUMS
+          if [[ "${{ matrix.version }}" == v4.1 ]]; then
+            (cd ../v4 && sha256sum --quiet -c SHA256SUMS)
+          else
+            python3 -B check_evidence.py
+          fi
+      - name: Install pinned elan
+        run: |
+          curl --fail --retry 3 --location --output "$RUNNER_TEMP/elan.tar.gz" https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/elan.tar.gz"
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build all ${{ matrix.modules }} modules and audit theorem dependencies
+        env:
+          JOBS: '3'
+          LEAN_NUM_THREADS: '2'
+          CONTROL: '1'
+          REPLAY: '1'
+        run: bash check_lean.sh --fetch
+      - name: Check the v4.1 integer inequalities and negative control
+        if: matrix.version == 'v4.1'
+        run: python3 -B replay.py
+      - name: Check the v6 numerical certificates with Python and C/GMP
+        if: matrix.version == 'v6'
+        run: |
+          if ! dpkg-query -s libgmp-dev >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y libgmp-dev
+          fi
+          JOBS=3 bash check_numeric.sh
+          bash check_gmp.sh
+      - name: Record the checked version
+        run: |
+          echo "Verified ${{ matrix.modules }} Lean modules and numerical certificates for [${{ matrix.version }}](https://github.com/deletfsi/c94-online-bin-packing/tree/${{ matrix.source }}/${{ matrix.version }})." >> "$GITHUB_STEP_SUMMARY"
