@@ -1,0 +1,100 @@
+version: v0.4
+project:
+  name: Two finite and asymptotic guarantees for deterministic Temporal online bin packing
+  description: For finite sequences of real item sizes in (0, 1] and unit-capacity bins, the v4
+    analysis gives an irrevocable feasible packing using at most 1.569455043498 times the offline
+    optimum plus 12350 bins. The v4.1 analysis gives at most 1.569455043497823049 times the optimum
+    plus 8778 bins. Each coefficient is an upper bound on the infimum of asymptotic competitive
+    ratios for deterministic online bin packing.
+  authors:
+  - name: WU
+    github: deletfsi
+  responsible_maintainers:
+  - name: WU
+    github: deletfsi
+  license: Apache-2.0
+repository:
+  role: substantive-development
+sources:
+- title: WU v4, Temporal online bin packing
+  authors:
+  - name: WU
+    github: deletfsi
+  id: https://github.com/deletfsi/c94-online-bin-packing/tree/4d6155322c51c257099614de60bbb3f4cad68f93/v4
+  location: README.md, PROOF.zh-CN.md, formal/endpoint/Finish.lean
+  type: research note
+  relationship: formalizes
+- title: WU v4.1, a sharper finite guarantee for online bin packing
+  authors:
+  - name: WU
+    github: deletfsi
+  id: https://github.com/deletfsi/c94-online-bin-packing/tree/8a26e11dbe87afeedb08d955a566f68d88fbc332/v4.1
+  location: README.md, PROOF.zh-CN.md, formal/Global41.lean
+  type: research note
+  relationship: formalizes
+- title: A smaller upper bound for classic online bin packing
+  authors:
+  - name: Will Kirschenman
+  id: https://github.com/willk30/optimization-certificates/tree/5ce59e34645335e3b0a3c98030d94f0182ae010a/online-bin-packing-v4
+  relationship: adapts
+  note: Algorithm, certificate and pricing lineage.
+- title: Online bin packing certificate tables
+  authors:
+  - name: Yang Song
+  id: https://github.com/factory-yang-song/c94-online-bin-packing-certificates/tree/76b14218382542d081d7cf2c809994635f485afe/2026-12-08-1.570399837926
+  relationship: background
+- title: 'Online Bin Packing: Bounds, Certificates and Limits'
+  authors:
+  - name: Karyamsetty Martin
+  id: https://github.com/ksnmartin/online-bin-packing-bounds/tree/9f3bdaf840a33f5c373c44426aa11e3868b93a20
+  relationship: background
+- title: Online bin packing asymptotic competitive ratio, problem 94a
+  id: https://teorth.github.io/optimizationproblems/constants/94a.html
+  relationship: background
+related_formalizations:
+- id: https://github.com/willk30/c94-upper-bound-lean4/tree/9ccd0394952091f138edb11ebf2bed83c7e87043
+  relationship: Model and proof infrastructure adapted from Will Kirschenman under Apache-2.0.
+- id: https://github.com/deletfsi/c94-online-bin-packing/tree/4d6155322c51c257099614de60bbb3f4cad68f93/v4
+  relationship: WU v4 machine, table and original bound.
+- id: https://github.com/deletfsi/c94-online-bin-packing/tree/8a26e11dbe87afeedb08d955a566f68d88fbc332/v4.1
+  relationship: Sharper analysis using the same v4 machine.
+classification:
+  arxiv:
+  - cs.DS
+  - math.OC
+  msc2020:
+  - 68W27
+  - 90C27
+status:
+  scope: For finite sequences of real item sizes in (0, 1] and unit-capacity bins, the v4 analysis
+    gives an irrevocable feasible packing using at most 1.569455043498 times the offline optimum
+    plus 12350 bins. The v4.1 analysis gives at most 1.569455043497823049 times the optimum plus
+    8778 bins. Each coefficient is an upper bound on the infimum of asymptotic competitive ratios
+    for deterministic online bin packing.
+  main_results:
+  - declaration: WUTemporal.packing_v4
+    file: Solution.lean
+    comparator_config: temporal-v4-v41.json
+    literature_dependencies: []
+  - declaration: WUTemporal.packing_v41
+    file: Solution.lean
+    comparator_config: temporal-v4-v41.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: AI-assisted mathematical exploration, certificate generation, proof development,
+      replay scripts, documentation and preparation of the comparison files.
+  notes: WU directs the research and maintains the development. Precise model revisions and aggregate
+    costs for the source research are not recorded. No model output serves as a proof oracle.
+fidelity:
+  divergences: The two existence statements have separate proofs with the same concrete witness.
+    The comparison makes no claim of simulator equivalence or optimality. The lower-bound examples
+    and the later v6 algorithm are outside its scope.
+review:
+  status: self-assessed
+  notes: Will Kirschenman, who contributed the underlying model and checkers, reported a separate
+    replay of v4 at https://github.com/teorth/optimizationproblems/pull/782#issuecomment-7676105372.
+    The v4.1 release has an author-run verification record. No independent review of this joint
+    snapshot is claimed.

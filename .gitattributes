@@ -1,7 +1,0 @@
-* text=auto eol=lf
-*.trace -text
-*.lean linguist-language=Lean
-v1/formal/C94/CertG2Check*.lean linguist-generated=true
-v1/formal/C94/CertDuals.lean linguist-generated=true
-v1/formal/C94/CertData.lean linguist-generated=true
-docs/rows.js linguist-generated=true
