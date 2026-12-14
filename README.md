@@ -51,11 +51,11 @@ Use 64-bit Linux, Bash, Python 3.10+ and elan. Lean and Mathlib are pinned to 4.
 
 ```bash
 cd v4.1
-bash check_lean.sh --fetch
+ELAN_TOOLCHAIN="$(cat ../v4/formal/lean-toolchain)" bash check_lean.sh --fetch
 python3 replay.py
 ```
 
-The first command after changing directories builds the Lean proof including v4 coverage and the new finite-input bound. The Python script checks the compressed integer calculations separately. Read the [instructions](v4.1/README.md) and [credit and license notes](v4.1/NOTICE.md).
+The explicit toolchain setting lets elan find Lean from the temporary build directory even on machines without a default toolchain. The first command after changing directories builds the Lean proof including v4 coverage and the new finite-input bound. The Python script checks the compressed integer calculations separately. Read the [instructions](v4.1/README.md) and [credit and license notes](v4.1/NOTICE.md).
 
 ## Original v4 publication
 

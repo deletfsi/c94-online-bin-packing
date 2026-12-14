@@ -1,6 +1,13 @@
 name: Verify 94a releases v4.1 and v6
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: Released proof to verify
+        type: choice
+        default: both
+        required: true
+        options: [both, v4.1, v6]
 
 permissions:
   contents: read
@@ -13,13 +20,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - version: v4.1
-            source: 8a26e11dbe87afeedb08d955a566f68d88fbc332
-            modules: 313
-          - version: v6
-            source: 7fb098dcc2a09a6dd4c75fe4125a3888adafb3ee
-            modules: 317
+        version: ${{ fromJSON(inputs.version == 'v4.1' && '["v4.1"]' || inputs.version == 'v6' && '["v6"]' || '["v4.1","v6"]') }}
+    env:
+      PUBLISHED_COMMIT: ${{ matrix.version == 'v4.1' && '8a26e11dbe87afeedb08d955a566f68d88fbc332' || '7fb098dcc2a09a6dd4c75fe4125a3888adafb3ee' }}
     defaults:
       run:
         working-directory: ${{ matrix.version }}
@@ -27,11 +30,11 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          ref: ${{ matrix.source }}
+          ref: ${{ env.PUBLISHED_COMMIT }}
       - name: Check the published commit and SHA-256 manifests
         run: |
           git rev-parse HEAD
-          test "$(git rev-parse HEAD)" = "${{ matrix.source }}"
+          test "$(git rev-parse HEAD)" = "${{ env.PUBLISHED_COMMIT }}"
           sha256sum --quiet -c SHA256SUMS
           if [[ "${{ matrix.version }}" == v4.1 ]]; then
             (cd ../v4 && sha256sum --quiet -c SHA256SUMS)
@@ -45,8 +48,10 @@ jobs:
           tar -C "$RUNNER_TEMP" -xzf "$RUNNER_TEMP/elan.tar.gz"
           "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build all ${{ matrix.modules }} modules and audit theorem dependencies
+      - name: Build all ${{ matrix.version == 'v4.1' && '313' || '317' }} modules and audit theorem dependencies
         env:
+          # The drivers run Lean in a fresh temporary directory outside the checkout.
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.36.0
           JOBS: '3'
           LEAN_NUM_THREADS: '2'
           CONTROL: '1'
@@ -66,4 +71,4 @@ jobs:
           bash check_gmp.sh
       - name: Record the checked version
         run: |
-          echo "Verified ${{ matrix.modules }} Lean modules and numerical certificates for [${{ matrix.version }}](https://github.com/deletfsi/c94-online-bin-packing/tree/${{ matrix.source }}/${{ matrix.version }})." >> "$GITHUB_STEP_SUMMARY"
+          echo "Verified ${{ matrix.version == 'v4.1' && '313' || '317' }} Lean modules and numerical certificates for [${{ matrix.version }}](https://github.com/deletfsi/c94-online-bin-packing/tree/${{ env.PUBLISHED_COMMIT }}/${{ matrix.version }})." >> "$GITHUB_STEP_SUMMARY"
