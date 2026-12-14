@@ -1,0 +1,603 @@
+name = "c94_upper_bound"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+Elab.async = false
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Assemble"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Bank"
+
+[[lean_lib]]
+name = "BinLift"
+
+[[lean_lib]]
+name = "Blocked"
+
+[[lean_lib]]
+name = "C94"
+
+[[lean_lib]]
+name = "Certificate"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Chart"
+
+[[lean_lib]]
+name = "Classes"
+
+[[lean_lib]]
+name = "Complete"
+
+[[lean_lib]]
+name = "Connection"
+
+[[lean_lib]]
+name = "Coupled"
+
+[[lean_lib]]
+name = "Cycle"
+
+[[lean_lib]]
+name = "Discount"
+
+[[lean_lib]]
+name = "Dom"
+
+[[lean_lib]]
+name = "Extras"
+
+[[lean_lib]]
+name = "Fast"
+
+[[lean_lib]]
+name = "Finish"
+
+[[lean_lib]]
+name = "Floor"
+
+[[lean_lib]]
+name = "Frontier"
+
+[[lean_lib]]
+name = "Guards"
+
+[[lean_lib]]
+name = "Join"
+
+[[lean_lib]]
+name = "K00"
+
+[[lean_lib]]
+name = "K01"
+
+[[lean_lib]]
+name = "K02"
+
+[[lean_lib]]
+name = "K03"
+
+[[lean_lib]]
+name = "K04"
+
+[[lean_lib]]
+name = "K05"
+
+[[lean_lib]]
+name = "K06"
+
+[[lean_lib]]
+name = "K07"
+
+[[lean_lib]]
+name = "K08"
+
+[[lean_lib]]
+name = "K09"
+
+[[lean_lib]]
+name = "K10"
+
+[[lean_lib]]
+name = "K11"
+
+[[lean_lib]]
+name = "K12"
+
+[[lean_lib]]
+name = "K13"
+
+[[lean_lib]]
+name = "K14"
+
+[[lean_lib]]
+name = "K15"
+
+[[lean_lib]]
+name = "K16"
+
+[[lean_lib]]
+name = "K17"
+
+[[lean_lib]]
+name = "K18"
+
+[[lean_lib]]
+name = "K19"
+
+[[lean_lib]]
+name = "K20"
+
+[[lean_lib]]
+name = "K21"
+
+[[lean_lib]]
+name = "K22"
+
+[[lean_lib]]
+name = "K23"
+
+[[lean_lib]]
+name = "K24"
+
+[[lean_lib]]
+name = "K25"
+
+[[lean_lib]]
+name = "K26"
+
+[[lean_lib]]
+name = "K27"
+
+[[lean_lib]]
+name = "K28"
+
+[[lean_lib]]
+name = "K29"
+
+[[lean_lib]]
+name = "K30"
+
+[[lean_lib]]
+name = "K31"
+
+[[lean_lib]]
+name = "K32"
+
+[[lean_lib]]
+name = "K33"
+
+[[lean_lib]]
+name = "K34"
+
+[[lean_lib]]
+name = "K35"
+
+[[lean_lib]]
+name = "K36"
+
+[[lean_lib]]
+name = "K37"
+
+[[lean_lib]]
+name = "K38"
+
+[[lean_lib]]
+name = "K39"
+
+[[lean_lib]]
+name = "K40"
+
+[[lean_lib]]
+name = "K41"
+
+[[lean_lib]]
+name = "K42"
+
+[[lean_lib]]
+name = "K43"
+
+[[lean_lib]]
+name = "K44"
+
+[[lean_lib]]
+name = "K45"
+
+[[lean_lib]]
+name = "K46"
+
+[[lean_lib]]
+name = "K47"
+
+[[lean_lib]]
+name = "K48"
+
+[[lean_lib]]
+name = "K49"
+
+[[lean_lib]]
+name = "K50"
+
+[[lean_lib]]
+name = "K51"
+
+[[lean_lib]]
+name = "K52"
+
+[[lean_lib]]
+name = "K53"
+
+[[lean_lib]]
+name = "K54"
+
+[[lean_lib]]
+name = "K55"
+
+[[lean_lib]]
+name = "K56"
+
+[[lean_lib]]
+name = "K57"
+
+[[lean_lib]]
+name = "K58"
+
+[[lean_lib]]
+name = "K59"
+
+[[lean_lib]]
+name = "K60"
+
+[[lean_lib]]
+name = "K61"
+
+[[lean_lib]]
+name = "K62"
+
+[[lean_lib]]
+name = "K63"
+
+[[lean_lib]]
+name = "K64"
+
+[[lean_lib]]
+name = "K65"
+
+[[lean_lib]]
+name = "K66"
+
+[[lean_lib]]
+name = "K67"
+
+[[lean_lib]]
+name = "K68"
+
+[[lean_lib]]
+name = "K69"
+
+[[lean_lib]]
+name = "K70"
+
+[[lean_lib]]
+name = "K71"
+
+[[lean_lib]]
+name = "K72"
+
+[[lean_lib]]
+name = "K73"
+
+[[lean_lib]]
+name = "K74"
+
+[[lean_lib]]
+name = "K75"
+
+[[lean_lib]]
+name = "K76"
+
+[[lean_lib]]
+name = "K77"
+
+[[lean_lib]]
+name = "K78"
+
+[[lean_lib]]
+name = "K79"
+
+[[lean_lib]]
+name = "K80"
+
+[[lean_lib]]
+name = "K81"
+
+[[lean_lib]]
+name = "K82"
+
+[[lean_lib]]
+name = "K83"
+
+[[lean_lib]]
+name = "K84"
+
+[[lean_lib]]
+name = "K85"
+
+[[lean_lib]]
+name = "K86"
+
+[[lean_lib]]
+name = "K87"
+
+[[lean_lib]]
+name = "K88"
+
+[[lean_lib]]
+name = "K89"
+
+[[lean_lib]]
+name = "K90"
+
+[[lean_lib]]
+name = "K91"
+
+[[lean_lib]]
+name = "K92"
+
+[[lean_lib]]
+name = "K93"
+
+[[lean_lib]]
+name = "K94"
+
+[[lean_lib]]
+name = "K95"
+
+[[lean_lib]]
+name = "K96"
+
+[[lean_lib]]
+name = "K97"
+
+[[lean_lib]]
+name = "K98"
+
+[[lean_lib]]
+name = "K99"
+
+[[lean_lib]]
+name = "Knock"
+
+[[lean_lib]]
+name = "Lower6"
+
+[[lean_lib]]
+name = "LowerG"
+
+[[lean_lib]]
+name = "LowerH"
+
+[[lean_lib]]
+name = "Margin"
+
+[[lean_lib]]
+name = "Meaning"
+
+[[lean_lib]]
+name = "Necessary"
+
+[[lean_lib]]
+name = "NestBound"
+
+[[lean_lib]]
+name = "NestFail"
+
+[[lean_lib]]
+name = "NestGain"
+
+[[lean_lib]]
+name = "NestMachine"
+
+[[lean_lib]]
+name = "NestOrder"
+
+[[lean_lib]]
+name = "NestPrice"
+
+[[lean_lib]]
+name = "NestRank"
+
+[[lean_lib]]
+name = "Orders"
+
+[[lean_lib]]
+name = "Ordinary"
+
+[[lean_lib]]
+name = "Pack0"
+
+[[lean_lib]]
+name = "Pack1"
+
+[[lean_lib]]
+name = "Pack10"
+
+[[lean_lib]]
+name = "Pack11"
+
+[[lean_lib]]
+name = "Pack12"
+
+[[lean_lib]]
+name = "Pack13"
+
+[[lean_lib]]
+name = "Pack14"
+
+[[lean_lib]]
+name = "Pack15"
+
+[[lean_lib]]
+name = "Pack16"
+
+[[lean_lib]]
+name = "Pack17"
+
+[[lean_lib]]
+name = "Pack18"
+
+[[lean_lib]]
+name = "Pack19"
+
+[[lean_lib]]
+name = "Pack2"
+
+[[lean_lib]]
+name = "Pack3"
+
+[[lean_lib]]
+name = "Pack4"
+
+[[lean_lib]]
+name = "Pack5"
+
+[[lean_lib]]
+name = "Pack6"
+
+[[lean_lib]]
+name = "Pack7"
+
+[[lean_lib]]
+name = "Pack8"
+
+[[lean_lib]]
+name = "Pack9"
+
+[[lean_lib]]
+name = "Pairs"
+
+[[lean_lib]]
+name = "PoolGeometry"
+
+[[lean_lib]]
+name = "PriceSound"
+
+[[lean_lib]]
+name = "Prices"
+
+[[lean_lib]]
+name = "Results6"
+
+[[lean_lib]]
+name = "Review"
+
+[[lean_lib]]
+name = "SharpAccounting"
+
+[[lean_lib]]
+name = "SharpDeviation"
+
+[[lean_lib]]
+name = "SharpPenalty"
+
+[[lean_lib]]
+name = "SharpPools"
+
+[[lean_lib]]
+name = "SharpTransfer"
+
+[[lean_lib]]
+name = "Six"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Special"
+
+[[lean_lib]]
+name = "Stream"
+
+[[lean_lib]]
+name = "Upgrade"
+
+[[lean_lib]]
+name = "VerifiedChart"
+
+[[lean_lib]]
+name = "W102"
+
+[[lean_lib]]
+name = "W152"
+
+[[lean_lib]]
+name = "W2"
+
+[[lean_lib]]
+name = "W202"
+
+[[lean_lib]]
+name = "W252"
+
+[[lean_lib]]
+name = "W302"
+
+[[lean_lib]]
+name = "W352"
+
+[[lean_lib]]
+name = "W402"
+
+[[lean_lib]]
+name = "W452"
+
+[[lean_lib]]
+name = "W502"
+
+[[lean_lib]]
+name = "W52"
+
+[[lean_lib]]
+name = "W552"
+
+[[lean_lib]]
+name = "W602"
+
+[[lean_lib]]
+name = "W652"
+
+[[lean_lib]]
+name = "W702"
+
+[[lean_lib]]
+name = "W752"
+
+[[lean_lib]]
+name = "W802"
+
+[[lean_lib]]
+name = "W852"
+
+[[lean_lib]]
+name = "W902"
+
+[[lean_lib]]
+name = "W952"
+
+[[lean_lib]]
+name = "WUCheck"

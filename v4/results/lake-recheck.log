@@ -1,6 +1,0 @@
-ℹ [2368/2576] Replayed C94.History
-info: C94/History.lean:125:0: 'C94.History.order_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: C94/History.lean:126:0: 'C94.History.quota_group' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: C94/History.lean:127:0: 'C94.History.choose_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: C94/History.lean:128:0: 'C94.History.rebate' depends on axioms: [propext, Classical.choice, Quot.sound]
-Build completed successfully (2576 jobs).

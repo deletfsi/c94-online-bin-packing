@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: An asymptotic competitive ratio of at most 1.569206000001 for deterministic online bin packing
+  description: For unit-capacity bins and arbitrary finite sequences of real item sizes in (0, 1],
+    there exists a deterministic online algorithm that never relocates an item and always produces
+    a feasible packing using at most 1.569206000001 times the offline optimum plus 7919 bins. The
+    infimum of asymptotic competitive ratios over feasible deterministic online algorithms is at
+    most 1.569206000001.
+  authors:
+  - name: WU
+    github: deletfsi
+  responsible_maintainers:
+  - name: WU
+    github: deletfsi
+  license: Apache-2.0
+repository:
+  role: substantive-development
+sources:
+- title: WU V6, classical deterministic online bin packing
+  authors:
+  - name: WU
+    github: deletfsi
+  id: https://github.com/deletfsi/c94-online-bin-packing/tree/7fb098dcc2a09a6dd4c75fe4125a3888adafb3ee/v6
+  location: README.md, WU_C94_V6.md, formal/Results6.lean
+  type: research note
+  relationship: formalizes
+- title: A smaller upper bound for classic online bin packing
+  authors:
+  - name: Will Kirschenman
+  id: https://github.com/willk30/optimization-certificates/tree/5ce59e34645335e3b0a3c98030d94f0182ae010a/online-bin-packing-v4
+  relationship: adapts
+  note: Algorithm, certificate and pricing lineage.
+- title: Online bin packing certificate tables
+  authors:
+  - name: Yang Song
+  id: https://github.com/factory-yang-song/c94-online-bin-packing-certificates/tree/76b14218382542d081d7cf2c809994635f485afe/2026-12-08-1.570399837926
+  relationship: background
+- title: 'Online Bin Packing: Bounds, Certificates and Limits'
+  authors:
+  - name: Karyamsetty Martin
+  id: https://github.com/ksnmartin/online-bin-packing-bounds/tree/9f3bdaf840a33f5c373c44426aa11e3868b93a20
+  relationship: background
+- title: Online bin packing asymptotic competitive ratio, problem 94a
+  id: https://teorth.github.io/optimizationproblems/constants/94a.html
+  relationship: background
+related_formalizations:
+- id: https://github.com/willk30/c94-upper-bound-lean4/tree/9ccd0394952091f138edb11ebf2bed83c7e87043
+  relationship: Model and proof infrastructure adapted from Will Kirschenman under Apache-2.0.
+- id: https://github.com/deletfsi/c94-online-bin-packing/tree/8a26e11dbe87afeedb08d955a566f68d88fbc332/v4.1
+  relationship: Prior WU release with a different bound and additive analysis.
+- id: https://github.com/deletfsi/c94-online-bin-packing/tree/7fb098dcc2a09a6dd4c75fe4125a3888adafb3ee/v6
+  relationship: Original WU v6 proof included here and ported to Lean modules.
+classification:
+  arxiv:
+  - cs.DS
+  - math.OC
+  msc2020:
+  - 68W27
+  - 90C27
+status:
+  scope: For unit-capacity bins and arbitrary finite sequences of real item sizes in (0, 1], there
+    exists a deterministic online algorithm that never relocates an item and always produces a feasible
+    packing using at most 1.569206000001 times the offline optimum plus 7919 bins. The infimum of
+    asymptotic competitive ratios over feasible deterministic online algorithms is at most 1.569206000001.
+  main_results:
+  - declaration: WU6.online_packing_bound
+    file: Solution.lean
+    comparator_config: comparator.json
+    literature_dependencies: []
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: AI-assisted mathematical exploration, certificate generation, proof development,
+      replay scripts, documentation and preparation of the comparison files.
+  notes: WU directs the research and maintains the development. Precise model revisions and aggregate
+    costs for the source research are not recorded. No model output serves as a proof oracle.
+fidelity:
+  divergences: The comparison selects the existential finite guarantee and the global upper bound.
+    It does not certify equivalence with a simulator, optimality of the coefficient, conditional
+    improvements, or the earlier V4 and V4.1 implementations.
+review:
+  status: self-assessed
+  notes: Will Kirschenman, author of the underlying model and verification code, reported a full
+    replay of the original v6 release and checked the statement against the model at https://github.com/teorth/optimizationproblems/pull/800#issuecomment-7687109693.
+    This report concerns the original release. No peer review of this snapshot is claimed.
