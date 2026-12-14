@@ -1,6 +1,6 @@
 # Online bin packing · C₉₄ ≤ 1.569206000001
 
-**WU** · 14 December 2026 · [Release v6](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v6) · [Lean theorem](v6/formal/Results6.lean) · [Proof guide](v6/README.md) · [中文报告](v6/WU_C94_V6.md) · [Audit](v6/results/Results6.txt)
+**WU** · 14 December 2026 · [Release v6](https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v6) · [Publication record](PUBLICATION-v6.json) · [Lean theorem](v6/formal/Results6.lean) · [Proof guide](v6/README.md) · [中文报告](v6/WU_C94_V6.md) · [Audit](v6/results/Results6.txt)
 
 For every finite sequence $I$ of real item sizes in $(0,1]$, the deterministic online algorithm V6-C satisfies
 

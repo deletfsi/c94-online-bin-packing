@@ -1,0 +1,54 @@
+{
+  "version": "v6",
+  "author": "WU",
+  "title": "WU v6 · Online bin packing · 1.569206000001 × OPT + 7,919 (Lean 4)",
+  "bound": "1.569206000001",
+  "exact_coefficient": "1569206000001/1000000000000",
+  "additive_constant": 7919,
+  "algorithm": "V6-C",
+  "repository": "https://github.com/deletfsi/c94-online-bin-packing",
+  "repository_id": 1494071283,
+  "repository_created_utc": "2026-12-12T15:46:20Z",
+  "source_commit": "7fb098dcc2a09a6dd4c75fe4125a3888adafb3ee",
+  "source_commit_url": "https://github.com/deletfsi/c94-online-bin-packing/commit/7fb098dcc2a09a6dd4c75fe4125a3888adafb3ee",
+  "source_commit_time_utc": "2026-12-14T01:33:00Z",
+  "source_tree": "838a1b9edd93babad7dc6b58d671fd6009f167c6",
+  "v6_subtree": "104fe541dbe859fd19d3cda4c10a14c4d4b300e6",
+  "manifest_path": "v6/SHA256SUMS",
+  "manifest_sha256": "d5d262eee8788d5443abef843035b9dc042740d03fe1f9801046eb3cd56dd44d",
+  "github_release": {
+    "id": 480989405,
+    "tag": "v6",
+    "url": "https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v6",
+    "published_utc": "2026-12-14T01:33:37Z",
+    "prerelease": false
+  },
+  "verification": {
+    "lean": "4.36.0",
+    "mathlib_manifest": "https://github.com/deletfsi/c94-online-bin-packing/blob/7fb098dcc2a09a6dd4c75fe4125a3888adafb3ee/v6/formal/lake-manifest.json",
+    "theorem": "WU6.proved6",
+    "theorem_url": "https://github.com/deletfsi/c94-online-bin-packing/blob/7fb098dcc2a09a6dd4c75fe4125a3888adafb3ee/v6/formal/Results6.lean",
+    "final_import": "v6/formal/Complete.lean",
+    "modules": 317,
+    "build_stages": [
+      288,
+      29
+    ],
+    "same_kernel_replays": 36,
+    "pricing_rows": 3000,
+    "trace_sha256": "24770656644c09d326ac7a1e444fad41064f599848a3cec9803020dc4671b4df",
+    "audit_directory": "https://github.com/deletfsi/c94-online-bin-packing/tree/7fb098dcc2a09a6dd4c75fe4125a3888adafb3ee/v6/results",
+    "tag_integrity": {
+      "tag_commit_verified": true,
+      "manifest_entries_verified": 405,
+      "source_and_evidence_check": "PASS",
+      "scope": "The tagged formal directory matches the audited source byte for byte. The release check validated saved evidence and hashes. Full Lean build logs are included in the release."
+    }
+  },
+  "previous_public_version": "v4.1",
+  "coefficient_decrease": "0.000249043496823049",
+  "additive_decrease": 859,
+  "project_page": "https://deletfsi.github.io/c94-online-bin-packing/",
+  "publication_status": "Self-published by WU with OpenAI Codex assistance. Independent verification of v6 was pending at release.",
+  "scope": "All finite input sequences with real items in (0,1]. The matching upper coefficient also holds for V6-G and V6-H with additive constants 7964 and 7965. The strict lower bound 1.569205600335347181 applies only to these three algorithms."
+}
