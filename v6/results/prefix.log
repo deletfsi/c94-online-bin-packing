@@ -1,0 +1,4 @@
+PASS 12 endpoint tests
+PASS 183 stopping points for both algorithms, including each incomplete phase
+PASS 40 seeded mixed streams of length 250 for C, G, H and 10000 indexed/unindexed comparisons
+PASS 120 adversarial prefixes and boundary lengths for both adapters

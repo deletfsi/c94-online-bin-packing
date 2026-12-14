@@ -1,0 +1,9 @@
+# Provenance
+
+WU · 13 December 2026. Unpublished research draft for classical online bin packing. OpenAI Codex assisted with mathematical analysis, proofs, simulator implementation, tests and writing. No independent review or upstream endorsement is claimed.
+
+The exact external dependency is [WU v4.1](https://github.com/deletfsi/c94-online-bin-packing/tree/8a26e11dbe87afeedb08d955a566f68d88fbc332/v4.1). See [v4.1 credits](https://github.com/deletfsi/c94-online-bin-packing/blob/8a26e11dbe87afeedb08d955a566f68d88fbc332/v4.1/NOTICE.md), [v4 credits](https://github.com/deletfsi/c94-online-bin-packing/blob/8a26e11dbe87afeedb08d955a566f68d88fbc332/v4/NOTICE.md) and [data provenance and licenses](https://github.com/deletfsi/c94-online-bin-packing/tree/8a26e11dbe87afeedb08d955a566f68d88fbc332/v4/notices). The upstream work includes contributions from Will Kirschenman, Yang Song and Karyamsetty Martin.
+
+The formal project uses [Will Kirschenman's Lean definitions and accounting](https://github.com/willk30/c94-upper-bound-lean4/tree/9ccd0394952091f138edb11ebf2bed83c7e87043), Copyright 2026 Will Kirschenman, licensed under the Apache License 2.0. See LICENSE. WReverse generalizes the v4.1 reverse census, adapted from C94/Pools. WBarrier reuses the five-item construction and limiting argument of v4.1. The rebooking invariant, two-stopping-time comparison, and application to a larger family are developed here. The T modules extend WU's earlier two-slot investigations to three slots with a new quota table, restricted transfer, mixed-volume estimate and counterexample.
+
+The Python simulation imports the v4 rational reference externally. See the upstream MIT notice in LICENSE-KIRSCHENMAN. The V5 experiments use an indexed event simulation and two independent decision processes. Search heuristics and numerical outputs are outside the Lean proof.

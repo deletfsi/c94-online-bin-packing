@@ -1,0 +1,98 @@
+'C94.Cert.tbl_WF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Cert.c94_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Cert.c94_isPacking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Cert.c94_components' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Cert.tinyB_ge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Cert.c94_constant_le_8779' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.History.order_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.History.quota_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.History.choose_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.History.rebate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Barrier.singleStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Barrier.waiting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Barrier.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Barrier.small_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Barrier.tiny_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.pay_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.bin_ineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.extra_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.active_accounting' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.online' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.reduce_to_pricing' depends on axioms: [propext, Classical.choice, Quot.sound]
+C94.Temporal.online (I : List Constant94a.Item) (E : Finset ℝ) :
+  ∃ t ∉ E,
+    0 < t ∧
+      t < 1 / 2 ∧
+        ∀ (W : Constant94a.Item → ℝ), C94.Temporal.Admissible t W → ↑(C94.Cert.c94.cost I) ≤ C94.weightOf W I + 12351
+C94.Temporal.reduce_to_pricing (E : Finset ℝ) (R : ℝ) (hpr : C94.Temporal.Pricing E R) :
+  (∀ (I : List Constant94a.Item), Constant94a.IsPacking I (C94.Cert.c94.packing I)) ∧
+    C94.Cert.c94.AdditiveBound R 12351 ∧ C94.Cert.c94.asymptoticRatio ≤ ↑R
+'C94.Temporal.Grid.balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Grid.markers_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Grid.ten' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Menu.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.row_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.finite_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+C94.Temporal.finite_reduction (rs : List C94.RowParams) (R : ℝ) (chain : C94.Temporal.Chain 0 rs)
+  (rows : ∀ r ∈ rs, C94.Temporal.RowProof r R) :
+  (∀ (I : List Constant94a.Item), Constant94a.IsPacking I (C94.Cert.c94.packing I)) ∧
+    C94.Cert.c94.AdditiveBound R 12351 ∧ Constant94a.C94 ≤ ↑R
+'C94.Temporal.Num.records_ok' depends on axioms: [propext]
+'C94.Temporal.Num.records_size' does not depend on any axioms
+'C94.Temporal.Num.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Num.valid_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Num.breaks_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Num.outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Num.conditional_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+C94.Temporal.Num.conditional_result (hk : C94.Temporal.Num.Knapsacks) :
+  (∀ (I : List Constant94a.Item), Constant94a.IsPacking I (C94.Cert.c94.packing I)) ∧
+    C94.Cert.c94.AdditiveBound C94.Temporal.Num.Rstar 12351 ∧ Constant94a.C94 ≤ ↑C94.Temporal.Num.Rstar
+def C94.Temporal.Num.Knapsacks : Prop :=
+∀ (p : C94.Temporal.Num.Record) (hp : p ∈ C94.Temporal.Num.records.flat),
+  have a := C94.Temporal.Num.which p ⋯;
+  C94.Temporal.Knap (C94.Temporal.Menu.whole a) 1 (C94.Temporal.Menu.density a) 0 C94.Temporal.Num.Rstar ∧
+    C94.Temporal.Knap (C94.Temporal.Menu.gap a) p.row.y (C94.Temporal.Menu.density a) 1 C94.Temporal.Num.Rstar
+'C94.Temporal.Reduced.bound_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Reduced.lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Reduced.all_passed' depends on axioms: [propext, Quot.sound]
+'C94.Temporal.Reduced.packets_size' does not depend on any axioms
+'C94.Temporal.Reduced.conditional_outward' depends on axioms: [propext, Classical.choice, Quot.sound]
+C94.Temporal.Reduced.conditional_outward (hc : C94.Temporal.Reduced.Coverage C94.Temporal.Reduced.packets) :
+  (∀ (I : List Constant94a.Item), Constant94a.IsPacking I (C94.Cert.c94.packing I)) ∧
+    C94.Cert.c94.AdditiveBound C94.Temporal.Reduced.R 12351 ∧ Constant94a.C94 ≤ ↑C94.Temporal.Reduced.R
+def C94.Temporal.Reduced.Coverage : List C94.Temporal.Reduced.Parcel → Prop :=
+fun bs =>
+  ∀ (p : C94.Temporal.Num.Record) (hp : p ∈ C94.Temporal.Num.records.flat),
+    ∃ b ∈ bs, C94.Temporal.Reduced.CoveredBy p hp b
+def C94.Temporal.Reduced.CoveredBy : (p : C94.Temporal.Num.Record) →
+  p ∈ C94.Temporal.Num.records.flat → C94.Temporal.Reduced.Parcel → Prop :=
+fun p hp b =>
+  have a := C94.Temporal.Num.which p ⋯;
+  p.y = b.y ∧
+    C94.Temporal.Reduced.Covers b.whole (C94.Temporal.Menu.whole a) (C94.Temporal.Menu.density a) ∧
+      C94.Temporal.Reduced.Covers b.gap (C94.Temporal.Menu.gap a) (C94.Temporal.Menu.density a)
+def C94.Temporal.Reduced.Covers : C94.Temporal.Reduced.Bound → Finset C94.Temporal.Proxy → ℝ → Prop :=
+fun b S ρ =>
+  ρ * ↑C94.Temporal.Reduced.scale ≤ ↑b.density ∧
+    ∀ z ∈ S,
+      0 ≤ z.1 ∧
+        (C94.Temporal.Reduced.profit b.density z ≤ 0 ∨ ∃ e ∈ b.options, C94.Temporal.Reduced.superior b.density e z)
+'C94.Temporal.Eval.checkBands_passed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Eval.tinyB_cert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Eval.best_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Eval.small_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Eval.large_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Eval.rho_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Eval.check_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Eval.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Eval.conditional_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Temporal.Eval.conditional_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+def C94.Temporal.Eval.compareAll : Bool :=
+C94.Temporal.Eval.pairs C94.Temporal.Num.records.flat C94.Temporal.Reduced.packets
+C94.Temporal.Eval.conditional_bound (hc : C94.Temporal.Eval.compareAll = true) :
+  (∀ (I : List Constant94a.Item), Constant94a.IsPacking I (C94.Cert.c94.packing I)) ∧
+    C94.Cert.c94.AdditiveBound (1569206000001 / 1000000000000) 12351 ∧
+      Constant94a.C94 ≤ ↑(1569206000001 / 1000000000000)
+C94.Temporal.Eval.conditional_below (hc : C94.Temporal.Eval.compareAll = true) : Constant94a.C94 < ↑(157 / 100)

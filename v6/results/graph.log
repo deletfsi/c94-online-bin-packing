@@ -1,0 +1,7 @@
+51 accepted reports for Audit.lean
+6 accepted reports for Complete.lean
+28 accepted reports for Results6.lean
+12 accepted reports for Review.lean
+6 accepted reports for WUCheck.lean
+PASS 317 sources and outputs, zero build warnings or errors, 103 audit reports, 102 distinct names.
+PASS. All project output hashes match between the two builds of the 29 added modules sharing the 288-module core.

@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A Lean 4 proof that the asymptotic competitive ratio of deterministic online bin packing is at most 1.569455043497823049.">
+<meta name="description" content="A Lean 4 proof that the asymptotic competitive ratio of deterministic online bin packing is at most 1.569206000001.">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='9' fill='%23093834'/%3E%3Cpath d='M8 8h13v42H8zM25 8h15v16H25zM25 28h15v12H25z' fill='%23c6ef96'/%3E%3C/svg%3E">
 <meta name="author" content="WU">
-<title>WU · Online bin packing · C₉₄ ≤ 1.569455043497823049</title>
+<title>WU · Online bin packing · C₉₄ ≤ 1.569206000001</title>
 <style>
 :root{--fg:#132f2d;--paper:#f7f8f4;--sub:#526561;--line:#d5ded9;--pine:#0c3834;--hi:#c1f094;--key:#08644f;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",Arial,sans-serif;color:var(--fg);font-variant-numeric:tabular-nums}
@@ -51,21 +51,21 @@ pre{margin:0;padding:21px 23px;border-radius:13px;font:14px/1.8 var(--mono);over
 <main>
 <div class="hero">
 <svg viewBox="0 0 320 315" class="mark" aria-hidden="true" fill="none" stroke="#b9ebad" stroke-width="1.3"><defs><g id="bin"><rect x="2" y="2" width="72" height="148" rx="5"/><rect x="6" y="65" width="64" height="81" rx="3" fill="#6aaa7e"/><rect x="6" y="39" width="64" height="22" rx="3"/><path d="M6 15h64v20H6z"/></g></defs><g transform="rotate(20 200 120)"><use href="#bin" x="25" y="-105"/><use href="#bin" x="105" y="-45"/><use href="#bin" x="185" y="-95"/><use href="#bin" x="265" y="-10"/><use href="#bin" x="185" y="65"/><use href="#bin" x="265" y="150"/></g></svg>
-<div class="label">WU &nbsp; / &nbsp; v4.1 &nbsp; / &nbsp; Lean 4 + Mathlib</div>
+<div class="label">WU &nbsp; / &nbsp; v6 &nbsp; / &nbsp; Lean 4 + Mathlib</div>
 <h1><span lang="en">Online bin packing</span><span lang="zh">一维在线装箱</span></h1>
-<div class="value">C₉₄ ≤ 1.569455043497823049</div>
-<p lang="en">For every finite stream of real item sizes in (0, 1], the algorithm uses at most <strong>R · OPT + 8,778</strong> unit bins. Placement is deterministic and irrevocable. Lean proves the displayed coefficient R.</p>
-<p lang="zh">对任意有限的实数尺寸序列，每件物品到达时立即决定去向，此后不可移动。该确定性算法最多使用 <strong>R · OPT + 8,778</strong> 个单位箱。Lean 证明的系数 R 为 1.569455043497823049。</p>
-<nav><a class="cta" href="https://github.com/deletfsi/c94-online-bin-packing/blob/v4.1/v4.1/formal/Global41.lean"><span lang="en">Read the Lean proof</span><span lang="zh">查看 Lean 定理</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a><a href="#example"><span lang="en">See seven arrivals</span><span lang="zh">看七件物品的例子</span> ↓</a><a href="https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4.1"><span lang="en">Release v4.1</span><span lang="zh">v4.1 发布记录</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></nav>
+<div class="value">C₉₄ ≤ 1.569206000001</div>
+<p lang="en">For every finite stream of real item sizes in (0, 1], V6-C uses at most <strong>R · OPT + 7,919</strong> unit bins. Placement is deterministic and irrevocable. Lean proves the displayed coefficient R.</p>
+<p lang="zh">对任意有限的实数尺寸序列，每件物品到达时立即决定去向，此后不可移动。确定性算法 V6-C最多使用 <strong>R · OPT + 7,919</strong> 个单位箱。Lean 证明的系数 R 为 1.569206000001。</p>
+<nav><a class="cta" href="https://github.com/deletfsi/c94-online-bin-packing/blob/v6/v6/formal/Results6.lean"><span lang="en">Read the Lean proof</span><span lang="zh">查看 Lean 定理</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a><a href="#example"><span lang="en">See seven arrivals</span><span lang="zh">看七件物品的例子</span> ↓</a><a href="https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v6"><span lang="en">Release v6</span><span lang="zh">v6 发布记录</span> <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></nav>
 </div>
 <section class="intro">
 <div><div class="label">01 &nbsp; / &nbsp; <span lang="en">Comparison</span><span lang="zh">上界比较</span></div>
 <h2 lang="en">Why the order of matches matters</h2><h2 lang="zh">配对顺序如何影响装箱</h2>
 <p lang="en">A new positive container from a small or tiny pool takes the largest fitting non-temporary reservation first. With 0.30 and 0.37 available, a reservation of 0.60 takes 0.37. This leaves room for a later 0.70. A potential on every prefix turns this order constraint into a global bound.</p>
 <p lang="zh">小件或微小件新建正容器时，先选择能配对且预留量最大的非临时容器。若有 0.30 和 0.37 两种选择，预留量 0.60 的新容器会选 0.37，让之后到来的 0.70 仍然有位置。证明对每个前缀建立势函数，把这个顺序约束转化成全局上界。</p>
-<p lang="en">Version 4.1 keeps the v4 placements. A tighter proof lowers the additive allowance from 12,350 to 8,778. The coefficient decreases by 1.76951 × 10<sup>−13</sup> through finer rounding.</p>
-<p lang="zh">v4.1 沿用 v4 的装箱规则。改进证明后，加法常数由 12,350 降到 8,778。更精细的向上取整让系数再降低 1.76951 × 10<sup>−13</sup>。</p>
-<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v4.1/v4.1/README.md">Method</a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v4.1/v4.1/PROOF.zh-CN.md">中文证明</a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v4.1/v4.1/NOTICE.md"><span lang="en">Sources</span><span lang="zh">来源与修改</span></a></p></div>
+<p lang="en">V6-C revises the quotas and price bounds. Compared with v4.1, the coefficient falls by 0.000249043496823049 and the additive constant drops from 8,778 to 7,919. Independent review of v6 is pending.</p>
+<p lang="zh">V6-C 调整了配额和定价界。与 v4.1 相比，系数下降 0.000249043496823049，加法常数从 8,778 降至 7,919。v6 尚待独立复核。</p>
+<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v6/v6/README.md">Method</a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v6/v6/WU_C94_V6.md">中文证明</a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v6/v6/NOTICE.md"><span lang="en">Sources</span><span lang="zh">来源与修改</span></a></p></div>
 <div><table><thead><tr><th><span lang="en">Certificate</span><span lang="zh">证书</span></th><th><span lang="en">Upper bound¹</span><span lang="zh">上界¹</span></th><th><span lang="en">Additive</span><span lang="zh">附加常数</span></th></tr></thead>
 <tbody>
 <tr><td><a href="https://github.com/willk30/c94-upper-bound-lean4/tree/9ccd0394952091f138edb11ebf2bed83c7e87043">Kirschenman</a></td><td>1.570479158429</td><td>7,015</td></tr>
@@ -76,11 +76,12 @@ pre{margin:0;padding:21px 23px;border-radius:13px;font:14px/1.8 var(--mono);over
 <tr><td><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v3/v3/formal/Solution.lean">v3</a></td><td>1.5703898</td><td>8,779</td></tr>
 <tr><td><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v4/v4/formal/endpoint/Finish.lean">v4</a></td><td>1.569455043498</td><td>12,350</td></tr>
 <tr><td><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v4.1/v4.1/formal/Global41.lean">v4.1</a></td><td>1.569455043497823049</td><td>8,778</td></tr>
+<tr><td><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v6/v6/formal/Results6.lean">v6-C</a></td><td>1.569206000001</td><td>7,919</td></tr>
 </tbody></table>
-<p class="detail" lang="en">¹ The first four entries are rounded upward to 12 decimal places. The lower bound 1.569453308546379342 applies only to WU’s fixed v4 algorithm. Reaching 1.56 requires an algorithmic change.</p>
-<p class="detail" lang="zh">¹ 前四项向上取整到小数点后 12 位。下界 1.569453308546379342 只适用于 WU 的固定 v4 算法。要达到 1.56，必须更改算法。</p></div></section>
+<p class="detail" lang="en">¹ The first four entries are rounded upward to 12 decimal places. The lower bound 1.569205600335347181 applies only to the three fixed v6 algorithms.</p>
+<p class="detail" lang="zh">¹ 前四项向上取整到小数点后 12 位。下界 1.569205600335347181 只适用于三个固定的 v6 算法。</p></div></section>
 <section class="panel" id="example">
-<div class="label">02 &nbsp; / &nbsp; <span lang="en">A seven-item example</span><span lang="zh">七件物品的例子</span></div>
+<div class="label">02 &nbsp; / &nbsp; <span lang="en">v4.1 · A seven-item example</span><span lang="zh">v4.1 · 七件物品的例子</span></div>
 <h2 lang="en">The fifth item changes the outcome</h2><h2 lang="zh">第五件放在哪个箱里，决定了最后的结果</h2>
 <p lang="en">Both runs use v4 quotas. Only the partner choice changes. Follow the seven arrivals in order. Each bar is a unit bin and the numbers label the items.</p>
 <p lang="zh">两次运行都固定 v4 的配额，只改变配对规则。点选到达步数，观察每个单位箱中的物品编号和实际占用。</p>
@@ -109,18 +110,20 @@ pre{margin:0;padding:21px 23px;border-radius:13px;font:14px/1.8 var(--mono);over
 <section class="intro">
 <div><div class="label">04 &nbsp; / &nbsp; <span lang="en">Reproduction</span><span lang="zh">复现</span></div>
 <h2 lang="en">Check the proof</h2><h2 lang="zh">复核证明</h2>
-<p lang="en">Lean 4.36.0 checks the algorithm, all 3,000 rows, the two endpoints for the fixed algorithm and the global upper bound. Python separately checks both families of integer inequalities.</p>
-<p lang="zh">Lean 4.36.0 核验在线算法、全部 3,000 行、固定算法的双侧界及原问题的全局上界。Python 另行复算两类整数不等式。</p>
-<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v4.1/v4.1/README.md"><span lang="en">Setup</span><span lang="zh">环境准备</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v4.1/v4.1/results/review.log"><span lang="en">Axiom audit</span><span lang="zh">公理清单</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v4.1/v4.1/SHA256SUMS">SHA-256</a></p></div>
-<div><pre>git clone --branch v4.1 \
+<p lang="en">Lean 4.36.0 checks all 317 modules, including the 3,000 rows and the global theorem. Python and C/GMP independently check the numerical certificates.</p>
+<p lang="zh">Lean 4.36.0 核验全部 317 个模块，覆盖 3,000 行和全局定理。Python 与 C/GMP 分别复算数值证书。</p>
+<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v6/v6/README.md"><span lang="en">Setup</span><span lang="zh">环境准备</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v6/v6/results/Results6.txt"><span lang="en">Axiom audit</span><span lang="zh">公理清单</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v6/v6/SHA256SUMS">SHA-256</a></p></div>
+<div><pre>git clone --branch v6 \
   https://github.com/deletfsi/c94-online-bin-packing.git
-cd c94-online-bin-packing/v4.1
+cd c94-online-bin-packing/v6
 sha256sum -c SHA256SUMS
-bash check_lean.sh --fetch
-python3 replay.py</pre>
-<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v4.1/v4.1/results/verification.json"><span lang="en">Verification summary</span><span lang="zh">验证摘要</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v4.1">GitHub v4.1</a></p></div></section>
+python3 -B check_evidence.py
+JOBS=2 CONTROL=1 REPLAY=1 bash check_lean.sh --fetch
+JOBS=2 bash check_numeric.sh
+bash check_gmp.sh</pre>
+<p class="detail"><a href="https://github.com/deletfsi/c94-online-bin-packing/blob/v6/v6/results/evidence.log"><span lang="en">Verification summary</span><span lang="zh">验证摘要</span></a> &nbsp; · &nbsp; <a href="https://github.com/deletfsi/c94-online-bin-packing/releases/tag/v6">GitHub v6</a></p></div></section>
 </main>
-<footer><p lang="en">AI-assisted research, independently published on GitHub. The proof gives an upper bound. The exact optimum remains open. No endorsement by the problem maintainers is implied.</p><p lang="zh">使用 AI 辅助研究，在个人 GitHub 上公开。本结果给出一个上界，最优值仍未知。本页不代表题目维护方的认定。</p><a href="https://github.com/deletfsi/c94-online-bin-packing/tree/v4.1/v4.1">GitHub · v4.1 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></footer>
+<footer><p lang="en">AI-assisted research, independently published on GitHub. The proof gives an upper bound. The exact optimum remains open. No endorsement by the problem maintainers is implied.</p><p lang="zh">使用 AI 辅助研究，在个人 GitHub 上公开。本结果给出一个上界，最优值仍未知。本页不代表题目维护方的认定。</p><a href="https://github.com/deletfsi/c94-online-bin-packing/tree/v6/v6">GitHub · v6 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a></footer>
 <script src="rows.js?v=3"></script>
 <script>
 'use strict'

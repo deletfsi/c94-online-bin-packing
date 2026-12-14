@@ -1,0 +1,71 @@
+def WU6.Guarantee : Constant94a.OnlineAlg → ℝ → Prop :=
+fun B K =>
+  (∀ (I : List Constant94a.Item) (x : Constant94a.Item), Constant94a.NoReloc (B.packing I) (B.packing (I ++ [x])) x) ∧
+    (∀ (I : List Constant94a.Item), Constant94a.IsPacking I (B.packing I)) ∧
+      (∀ (I : List Constant94a.Item), ↑(B.cost I) ≤ 1569206000001 / 1000000000000 * ↑(Constant94a.OPT I) + K) ∧
+        ↑(1569205600335347181 / 1000000000000000000) < B.asymptoticRatio ∧
+          B.asymptoticRatio ≤ ↑(1569206000001 / 1000000000000)
+theorem WU6.proved6 : Constant94a.C94 ≤ ↑(1569206000001 / 1000000000000) ∧
+  WU6.Guarantee C94.Cert.c94 7919 ∧ WU6.Guarantee WU6.G 7964 ∧ WU6.Guarantee WUChannel.Slots.alg 7965 :=
+⟨C94.Temporal.Refinement.global6C.right.right.right.right, ⟨WU6.global6C, ⟨WU6.global6G, WU6.global6H⟩⟩⟩
+theorem WU6.improvements : ∀ (I : List Constant94a.Item),
+  ↑(WUChannel.Slots.alg.cost I) + 157206000001 / 2000000000000 * ↑(WUChannel.Slots.count I) +
+      16519227 / 12500000 * ↑(WU6.count (WUChannel.Slots.alg.run I).rest) ≤
+    1569206000001 / 1000000000000 * ↑(Constant94a.OPT I) + 7965 :=
+fun I => WUChannel.Slots.savings C94.Temporal.Speed.coverage_proved I
+theorem WU6.both_leaders : ∀ {n : ℕ} {J I : List Constant94a.Item},
+  WUChannel.Slots.Mixed n J →
+    J.Sublist I →
+      (627 * Constant94a.OPT I ≤ 1000 * n → ↑(WUChannel.Slots.alg.cost I) ≤ 1.56 * ↑(Constant94a.OPT I) + 7967) ∧
+        (Constant94a.OPT I ≤ n →
+            ↑(WUChannel.Slots.alg.cost I) ≤ 1554522242668 / 1000000000000 * ↑(Constant94a.OPT I) + 7967) ∧
+          (1308 * Constant94a.OPT I ≤ 1000 * n → ↑(WUChannel.Slots.alg.cost I) ≤ 1.55 * ↑(Constant94a.OPT I) + 7967) :=
+fun {n} {J I} h hs => WUChannel.Slots.mixed_targets C94.Temporal.Speed.coverage_proved h hs
+theorem WU6.huge_leaders : ∀ {n : ℕ} {J I : List Constant94a.Item},
+  WUChannel.Slots.Pairs n J →
+    J.Sublist I →
+      (352 * Constant94a.OPT I ≤ 1000 * n → ↑(WUChannel.Slots.alg.cost I) ≤ 1.56 * ↑(Constant94a.OPT I) + 7966) ∧
+        (734 * Constant94a.OPT I ≤ 1000 * n → ↑(WUChannel.Slots.alg.cost I) ≤ 1.55 * ↑(Constant94a.OPT I) + 7966) ∧
+          (Constant94a.OPT I ≤ n →
+            ↑(WUChannel.Slots.alg.cost I) ≤ 1543005000001 / 1000000000000 * ↑(Constant94a.OPT I) + 7966) :=
+fun {n} {J I} h hs => WUChannel.Slots.huge_targets C94.Temporal.Speed.coverage_proved h hs
+theorem WU6.four_orders : ∀ (n : ℕ),
+  (∀ (I : List Constant94a.Item),
+      WU6.three C94.Six.x1 WU6.tail6 n I → ↑(WUChannel.Slots.alg.cost I) ≤ 1554522242668 / 1000000000000 * ↑n + 7967) ∧
+    ↑(WUChannel.Slots.alg.cost (WU6.Blocked.bad n)) ≤ 1543005000001 / 1000000000000 * ↑n + 7966 :=
+fun n =>
+  ⟨fun x ho => WUChannel.Slots.all_three C94.Temporal.Speed.coverage_proved ho,
+    WUChannel.Slots.recovered C94.Temporal.Speed.coverage_proved n⟩
+theorem WU6.obstruction : ∀ (K : ℝ),
+  (∃ I, 1.56 * ↑(Constant94a.OPT I) + K < ↑(C94.Cert.c94.cost I)) ∧
+    (∃ I, 1.56 * ↑(Constant94a.OPT I) + K < ↑(WU6.G.cost I)) ∧
+      ∃ I, 1.56 * ↑(Constant94a.OPT I) + K < ↑(WUChannel.Slots.alg.cost I) :=
+fun K => ⟨C94.Six.cannot_156 K, ⟨WU6.Blocked.cannot_156 K, WUChannel.Slots.Early.cannot_156 K⟩⟩
+'WU6.proved6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.global6C' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.global6G' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.global6H' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.improvements' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.both_leaders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.huge_leaders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.four_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.verified' depends on axioms: [propext]
+'WU6.tested' does not depend on any axioms
+'WU6.charge_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.old_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.new_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Six.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.Six.strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.Blocked.virtual_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WU6.Blocked.strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WUChannel.Slots.feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WUChannel.Slots.mixed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WUChannel.Slots.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WUChannel.Slots.Early.run_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WUChannel.Slots.Early.virtual_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WUChannel.Slots.Early.strict_lower' depends on axioms: [propext, Classical.choice, Quot.sound]

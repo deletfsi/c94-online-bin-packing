@@ -1,0 +1,7 @@
+original exit code 0
+invalid exit code 1
+Control.lean:9:48: error: Tactic `decide` proved that the proposition
+  chart.all (low r0 b0) = true
+is false
+
+PASS. Row 0 accepted with the original cover and rejected when its whole-bin density is zero.

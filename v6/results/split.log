@@ -1,0 +1,2 @@
+checkpoints 4327 fanout {0, 1, 2, 3} whole joint4326 gap joint4324
+PASS reproduced Part77 exactly

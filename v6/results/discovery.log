@@ -1,0 +1,13 @@
+h step 1  Best floating estimate 1.5692293785012503
+h step 2  Best floating estimate 1.5692141000048887
+h step 3  Best floating estimate 1.5692100000007492
+h step 4  Best floating estimate 1.5692100000000881
+m step 1  Best floating estimate 1.5692100000000881
+m step 2  Best floating estimate 1.5692193813048605
+m step 3  Best floating estimate 1.5692138160191564
+m step 4  Best floating estimate 1.5692060000116006
+m step 5  Best floating estimate 1.5692060000000763
+m step 6  Best floating estimate 1.5692060000000763
+19a3037bcf003ce5036aeb0904303d8f6c98765984ddb8aee0f5eabb26dac078  m6/proportions
+95c7e9b2fb3e96056c43a0602ea9718b325a6c15ba8204b0c3d2a2ebaa673a4c  m6/duals
+PASS. The heuristic reproduced the stored quotas and dual rows on this machine.

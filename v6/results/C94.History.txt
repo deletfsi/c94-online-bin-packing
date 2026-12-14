@@ -1,0 +1,4 @@
+'C94.History.order_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.History.quota_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.History.choose_discount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'C94.History.rebate' depends on axioms: [propext, Classical.choice, Quot.sound]

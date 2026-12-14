@@ -1,0 +1,36 @@
+checked through 0
+checked through 100
+checked through 200
+checked through 300
+checked through 400
+checked through 500
+checked through 600
+checked through 700
+checked through 800
+checked through 900
+checked through 1000
+checked through 1100
+checked through 1200
+checked through 1300
+checked through 1400
+checked through 1500
+checked through 1600
+checked through 1700
+checked through 1800
+checked through 1900
+checked through 2000
+checked through 2100
+checked through 2200
+checked through 2300
+checked through 2400
+checked through 2500
+checked through 2600
+checked through 2700
+checked through 2800
+checked through 2900
+PASS 3000 scenarios with two pricing families, base allowance 8779
+CORRUPT
+FAIL row 0 clipped 520314102311707929780221037513228123643565576060118750955263874298334234409/186853961700000659878175799000310825156091399713216512900090017965705194684 1569206000001/1000000000000
+NO_TIME
+FAIL row 1342 clipped 157363868328580794891140787953014122198603434650288140719433123337/100067210880000263328691641599981497500117120000000000000000000000 1569206000001/1000000000000
+PASS byte-for-byte match of all 3000 rows against verified.trace, SHA-256 24770656644c09d326ac7a1e444fad41064f599848a3cec9803020dc4671b4df
